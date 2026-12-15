@@ -1,8 +1,8 @@
 long_name = "Evoker"
 short_name = "evoker"
 for_module = "tome"
-version = {1,7,2}
-addon_version = {1,2,5}
+version = {1,7,6}
+addon_version = {1,2,6}
 weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
@@ -82,26 +82,16 @@ As your Improved Summoning talent increases, so do the chances of your demons be
 
 
 ---Changelog
-v1.0.0
-Initial release
-
-v1.1.0
-Took out Demonic Possession and added Demonic Pulse. Moved Improved Summoning to the 4th talent to be the capstone. Cut total hate pool down to 25. Added a hate cost to Demonic Pulse and to the Summon Demon sustains. Reduced max_life from 110 to 90. Improved class description.
-
-v1.2.0
-New cursed/diabolical generic tree that replaces cursed/dark-sustenance. Moved Demonic Pulse to Diabolical tree and replaced it with Flame Fury. Made demon kills grant the player 1/4 of the hate for the kill. Changed Duathedlen skills to take out stealth. Added more sacrifice health costs to skills.
-
-v1.2.1
-Fixed typos. Reduced sustain hate cost on demons and added a hate gain to Demon Portal to address resource starvation on tough single target fights. Changed the range on Demon Portal to scale with talent points. Tweaked the talent icon for Speed Demon.
-
-v1.2.2
-Fixed some talent descriptions.
-
-v1.2.3
-Gave Imp and Wretch movement talents. Fixed demon equipment so they don't spawn with antimagic items. Toned down demon chance to get egos on equipment, made level in Improved Summoning increase the chance.
-
-v1.2.4
-Reduced pre-req for Blighted Summoning to apply to demons. Fixed imp sometimes missing equipment. Fixed ego chances for demon equipment. Increased imp defense. Gave dúathedlen a regen talent. Added out-of-phase to Demon Portal. Set demon speed equal to yours. Took out some preset talent points to let you spend them as you want. Made Evoker life rating equal to the highest mage (alchemist). Balanced imp phase door. Some hate balancing.
+v1.2.6
+Updated for ToME 1.7.6.
+- Fixed Demon Unity so its bonuses grow with your points in it (they were stuck at their level 1 values).
+- Fixed Speed Demon taking 1% of your max life for good each time you turned it off. Its description now shows the real Mindpower bonus.
+- Demon Portal only swaps with your demon when it is within range, no longer overfills hate, and its description now says 5 turns of out of phase.
+- Evokers now start in the Searing Halls like the other Ashes Defilers, and the class description shows the real life per level (-1).
+- Improved Summoning now teaches demon talents at 1, 3 and 5 points as described (the third came at 4 points), and Summon Demon unlocks demons at 1, 3 and 5 points whatever your tree mastery.
+- Demons are at least tiny below level 10, and life sacrifices no longer heal you while you are below 0 life.
+- Fixed the dúathedlen and uruivellas descriptions.
+- The class is no longer added when Ashes of Urh'Rok is not active.
 
 v1.2.5
 This is an overhaul of the class because it didn't feel as good to play and balanced as I wanted it to.
@@ -114,6 +104,27 @@ This is an overhaul of the class because it didn't feel as good to play and bala
 - Toned down Improved Summoning so that demons only get one skill with the 1st point, improve that skill with the 2nd, get a second skill and improve the first skill with the 3rd point, improve them both with the 4th point, and get a third skill and improve the previous two skills with the 5th point.
 - Changed the wretch to an uruivellas (minotaur-like demon) and gave it a 2Her to help differentiate it from the dúathedlen (shadow demon).
 - Fixed the dúathedlen image.
+
+v1.2.4
+Reduced pre-req for Blighted Summoning to apply to demons. Fixed imp sometimes missing equipment. Fixed ego chances for demon equipment. Increased imp defense. Gave dúathedlen a regen talent. Added out-of-phase to Demon Portal. Set demon speed equal to yours. Took out some preset talent points to let you spend them as you want. Made Evoker life rating equal to the highest mage (alchemist). Balanced imp phase door. Some hate balancing.
+
+v1.2.3
+Gave Imp and Wretch movement talents. Fixed demon equipment so they don't spawn with antimagic items. Toned down demon chance to get egos on equipment, made level in Improved Summoning increase the chance.
+
+v1.2.2
+Fixed some talent descriptions.
+
+v1.2.1
+Fixed typos. Reduced sustain hate cost on demons and added a hate gain to Demon Portal to address resource starvation on tough single target fights. Changed the range on Demon Portal to scale with talent points. Tweaked the talent icon for Speed Demon.
+
+v1.2.0
+New cursed/diabolical generic tree that replaces cursed/dark-sustenance. Moved Demonic Pulse to Diabolical tree and replaced it with Flame Fury. Made demon kills grant the player 1/4 of the hate for the kill. Changed Duathedlen skills to take out stealth. Added more sacrifice health costs to skills.
+
+v1.1.0
+Took out Demonic Possession and added Demonic Pulse. Moved Improved Summoning to the 4th talent to be the capstone. Cut total hate pool down to 25. Added a hate cost to Demonic Pulse and to the Summon Demon sustains. Reduced max_life from 110 to 90. Improved class description.
+
+v1.0.0
+Initial release
 ]]
 overload = true
 superload = false
