@@ -56,8 +56,20 @@ local function setupDie(self)
 	end
 end
 
--- Build our thought-form
-function setupSummonedDemon(self, m, x, y, t)
+-- Level of a demon's Improved Summoning talent: the first is learned with 1
+-- point in Improved Summoning, the second with 3 and the third with 5.
+local function improvedSummoningLevel(self, offset)
+	if self:getTalentLevelRaw(self.T_WK_IMPROVED_SUMMONING) < offset + 1 then return 0 end
+	return math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING)) - offset
+end
+
+-- Sacrifice part of the summoner's current life; below 0 life (unlife) this would heal instead
+local function payLife(self, fraction)
+	if self.life > 0 then self.life = self.life * (1 - fraction) end
+end
+
+-- Build our demon
+local function setupSummonedDemon(self, m, x, y, t)
 	-- Set up some basic stuff
 	m.display = "p"
 	m.blood_color = colors.BLACK
@@ -111,7 +123,7 @@ function setupSummonedDemon(self, m, x, y, t)
 	m.summoning_tid = t.id
 	setupAct(m); setupDie(m)
 
-	-- Add the thought-form to the level
+	-- Add the demon to the level
 	m:resolve() m:resolve(nil, true)
 	m:forceLevelup(self.level)
 	game.zone:addEntity(game.level, m, "actor", x, y)
@@ -170,7 +182,7 @@ newTalent{
 			ai = "summoned", ai_real = "tactical",
 			ai_state = { ai_move="move_complex", talent_in=1, ally_compassion=10 },
 			ai_tactic = resolvers.tactic("melee"),
-			size_category = math.floor(self.level/10),
+			size_category = math.max(1, math.floor(self.level/10)),
 			max_life = resolvers.rngavg(70,80),
 			life_rating = 10,
 			combat_armor = 0, combat_def = math.floor(self.level/5),
@@ -188,9 +200,9 @@ newTalent{
 
 				[Talents.T_FLAME]= math.ceil(self.level/10),
 
-				[Talents.T_FLAMESHOCK]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING)),
-				[Talents.T_FIRE_STORM]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 2),
-				[Talents.T_BURNING_HEX]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 4),
+				[Talents.T_FLAMESHOCK]= improvedSummoningLevel(self, 0),
+				[Talents.T_FIRE_STORM]= improvedSummoningLevel(self, 2),
+				[Talents.T_BURNING_HEX]= improvedSummoningLevel(self, 4),
 			},
 			resolvers.inscription("RUNE:_CONTROLLED_PHASE_DOOR", {cooldown=10, range=5, dur=5, power=15}),
 			resolvers.equip{
@@ -205,14 +217,14 @@ newTalent{
 		setupSummonedDemon(self, m, x, y, t)
 		game:playSoundNear(self, "talents/spell_generic")
 
-		self.life = self.life * 0.5 --50% life cost
+		payLife(self, 0.5)
 
 		local ret = {
 			summon = m
 		}
 		if self:knowTalent(self.T_WK_DEMON_UNITY) then
 			local tal = self:getTalentFromId(self.T_WK_DEMON_UNITY)
-			ret.speed = self:addTemporaryValue("combat_spellspeed", tal.getSpeedPower(self, t)/100)
+			ret.speed = self:addTemporaryValue("combat_spellspeed", tal.getSpeedPower(self, tal)/100)
 		end
 		return ret
 	end,
@@ -274,7 +286,7 @@ newTalent{
 			ai = "summoned", ai_real = "tactical",
 			ai_state = { ai_move="move_complex", talent_in=3, ally_compassion=10 },
 			ai_tactic = resolvers.tactic("melee"),
-			size_category = math.floor(self.level/10),
+			size_category = math.max(1, math.floor(self.level/10)),
 			max_life = resolvers.rngavg(100,120),
 			life_rating = 13,
 			combat_armor = 0, combat_def = 0,
@@ -297,9 +309,9 @@ newTalent{
 				[Talents.T_COUNTER_ATTACK]= math.ceil(self.level/10),
 
 
-				[Talents.T_SHADOW_COMBAT]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING)),
-				[Talents.T_SHADOW_GRASP]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 2),
-				[Talents.T_SHADOW_VEIL]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 4),
+				[Talents.T_SHADOW_COMBAT]= improvedSummoningLevel(self, 0),
+				[Talents.T_SHADOW_GRASP]= improvedSummoningLevel(self, 2),
+				[Talents.T_SHADOW_VEIL]= improvedSummoningLevel(self, 4),
 			},
 			resolvers.equip{
 				{type="weapon", subtype="dagger", autoreq=true, forbid_power_source={antimagic=true}, ego_chance = math.ceil(-100+(40*self:getTalentLevelRaw(self.T_WK_IMPROVED_SUMMONING))), not_properties = {"unique"} },
@@ -312,14 +324,14 @@ newTalent{
 		setupSummonedDemon(self, m, x, y, t)
 		game:playSoundNear(self, "talents/spell_generic")
 
-		self.life = self.life * 0.5 --50% life cost
+		payLife(self, 0.5)
 
 		local ret = {
 			summon = m
 		}
 		if self:knowTalent(self.T_WK_DEMON_UNITY) then
 			local tal = self:getTalentFromId(self.T_WK_DEMON_UNITY)
-			ret.resist = self:addTemporaryValue("resists", {all= tal.getDefensePower(self, t)})
+			ret.resist = self:addTemporaryValue("resists", {all= tal.getDefensePower(self, tal)})
 		end
 		return ret
 	end,
@@ -332,7 +344,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		local stat = t.getStatBonus(self)
-		return ([[Summons a shadow demon by sacrificing 50%% of your current health. The dúathedlen can see through shadows, knows Shadowstep and Regeneration, and has +%d Dexterity, +%d Cunning, and +%d Magic.
+		return ([[Summons a shadow demon by sacrificing 50%% of your current health. The dúathedlen can see through shadows, knows Shadowstep and Counter Attack, and has +%d Dexterity, +%d Cunning, and +%d Magic.
 		Activating this talent will put all other demon summons on cooldown.
 		The stat bonuses will improve with your Spellpower.]]):tformat(stat, stat/2, stat/2)
 	end,
@@ -380,7 +392,7 @@ newTalent{
 			ai = "summoned", ai_real = "tactical",
 			ai_state = { ai_move="move_complex", talent_in=3, ally_compassion=10 },
 			ai_tactic = resolvers.tactic("melee"),
-			size_category = math.floor(self.level/10),
+			size_category = math.max(1, math.floor(self.level/10)),
 			max_life = resolvers.rngavg(150,170),
 			life_rating = 16,
 			combat_armor = math.floor(self.level/5), combat_def = 0,
@@ -401,9 +413,9 @@ newTalent{
 				[Talents.T_RUIN]= math.ceil(self.level/10),
 				[Talents.T_ACID_BLOOD]= math.ceil(self.level/10),
 
-				[Talents.T_RUSH]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING)),
-				[Talents.T_DRAINING_ASSAULT]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 2),
-				[Talents.T_BLINDSIDE]= math.floor(self:getTalentLevel(self.T_WK_IMPROVED_SUMMONING) - 4),
+				[Talents.T_RUSH]= improvedSummoningLevel(self, 0),
+				[Talents.T_DRAINING_ASSAULT]= improvedSummoningLevel(self, 2),
+				[Talents.T_BLINDSIDE]= improvedSummoningLevel(self, 4),
 
 			},
 			resolvers.equip{
@@ -417,14 +429,14 @@ newTalent{
 		setupSummonedDemon(self, m, x, y, t)
 		game:playSoundNear(self, "talents/spell_generic")
 
-		self.life = self.life * 0.5 --50% life cost
+		payLife(self, 0.5)
 
 		local ret = {
 			summon = m
 		}
 		if self:knowTalent(self.T_WK_DEMON_UNITY) then
 			local tal = self:getTalentFromId(self.T_WK_DEMON_UNITY)
-			ret.power = self:addTemporaryValue("combat_mindpower", tal.getOffensePower(self, t))
+			ret.power = self:addTemporaryValue("combat_mindpower", tal.getOffensePower(self, tal))
 		end
 		return ret
 	end,
@@ -437,7 +449,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		local stat = t.getStatBonus(self)
-		return ([[Summons a strong minotaur-like demon by sacrificing 50%% of your current health. The uruivellas has Acid Blood, knows Ruin, and has +%d Strength, +%d Dexterity, and +%d Constitution.
+		return ([[Summons a strong minotaur-like demon by sacrificing 50%% of your current health. The uruivellas has Acid Blood, knows Ruin, and has +%d Strength, +%d Magic, and +%d Constitution.
 		Activating this talent will put all other demon summons on cooldown.
 		The stat bonuses will improve with your Spellpower.]]):tformat(stat, stat/2, stat/2)
 	end,
@@ -455,24 +467,24 @@ newTalent{
 	unlearn_on_clone = true,
 	getStatBonus = function(self, t) return self:combatTalentSpellDamage(t, 5, 100) end,
 	on_learn = function(self, t)
-		if self:getTalentLevel(t) >= 1 and not self:knowTalent(self.T_WK_SUMMON_DEMON_IMP) then
+		if self:getTalentLevelRaw(t) >= 1 and not self:knowTalent(self.T_WK_SUMMON_DEMON_IMP) then
 			self:learnTalent(self.T_WK_SUMMON_DEMON_IMP, true)
 		end
-		if self:getTalentLevel(t) >= 3 and not self:knowTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN) then
+		if self:getTalentLevelRaw(t) >= 3 and not self:knowTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN) then
 			self:learnTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN, true)
 		end
-		if self:getTalentLevel(t) >= 6 and not self:knowTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS) then
+		if self:getTalentLevelRaw(t) >= 5 and not self:knowTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS) then
 			self:learnTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS, true)
 		end
 	end,
 	on_unlearn = function(self, t)
-		if self:getTalentLevel(t) < 1 and self:knowTalent(self.T_WK_SUMMON_DEMON_IMP) then
+		if self:getTalentLevelRaw(t) < 1 and self:knowTalent(self.T_WK_SUMMON_DEMON_IMP) then
 			self:unlearnTalent(self.T_WK_SUMMON_DEMON_IMP)
 		end
-		if self:getTalentLevel(t) < 3 and self:knowTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN) then
+		if self:getTalentLevelRaw(t) < 3 and self:knowTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN) then
 			self:unlearnTalent(self.T_WK_SUMMON_DEMON_DUATHEDLEN)
 		end
-		if self:getTalentLevel(t) < 6 and self:knowTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS) then
+		if self:getTalentLevelRaw(t) < 5 and self:knowTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS) then
 			self:unlearnTalent(self.T_WK_SUMMON_DEMON_URUIVELLAS)
 		end
 	end,
@@ -530,7 +542,7 @@ newTalent{
 		game.level.map:particleEmitter(self.x, self.y, tg.radius, "ball_fire", {radius=tg.radius})
 		game:playSoundNear(self, "talents/fire")
 
-		self.life = self.life * 0.9 --10% life cost
+		payLife(self, 0.1)
 		return true
 	end,
 	info = function(self, t)
@@ -550,11 +562,11 @@ newTalent{
 	require = demons_req4,
 	mode = "passive",
 	info = function(self, t)
-		local level = math.floor(self:getTalentLevel(t))
 		return([[As you improve your skill at summoning your summoned demons learn new talents and use them at an increased level.
-		Imp: Flame Shock, Firestorm, and Burning Hex.
+		Your demons learn their first talent with 1 point in this talent, their second with 3 points and their third with 5 points. Each talent's level rises with your talent level in Improved Summoning (currently %d / %d / %d).
+		Imp: Flameshock, Fire Storm, and Burning Hex.
 		Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 		Uruivellas: Rush, Draining Assault, and Blindside.
-		Also as your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).]]):tformat(level)
+		Also as your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).]]):tformat(improvedSummoningLevel(self, 0), improvedSummoningLevel(self, 2), improvedSummoningLevel(self, 4))
 	end,
 }

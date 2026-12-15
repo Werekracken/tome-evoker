@@ -25,7 +25,8 @@ newTalent{
 			end
 		end)
 
-		self.life = self.life * 0.9 --10% life cost
+		-- 10% life cost; below 0 life (unlife) this would heal instead
+		if self.life > 0 then self.life = self.life * 0.9 end
 
 		game.level.map:particleEmitter(self.x, self.y, tg.radius, "ball_darkness", {radius=tg.radius})
 		return true
@@ -58,10 +59,18 @@ newTalent{
 	is_heal = true,
 	getPhase = function(self, t) return self:combatTalentMindDamage(t, 5, 20) end,
 	action = function(self, t)
-		-- Find our demon
-		local demon = game.party:findMember{type="demon"}
+		-- Find our summoned demon
+		local demon
+		for _, tid in ipairs{self.T_WK_SUMMON_DEMON_IMP, self.T_WK_SUMMON_DEMON_DUATHEDLEN, self.T_WK_SUMMON_DEMON_URUIVELLAS} do
+			local p = self:isTalentActive(tid)
+			if p and p.summon and not p.summon.dead and game.level:hasEntity(p.summon) then demon = p.summon break end
+		end
 		if not demon then
 			game.logPlayer(self, "You need a summoned demon to swap places with.")
+			return
+		end
+		if core.fov.distance(self.x, self.y, demon.x, demon.y) > self:getTalentRange(t) then
+			game.logPlayer(self, "Your demon is too far away to swap places with.")
 			return
 		end
 
@@ -101,8 +110,7 @@ newTalent{
 		})
 
 		-- Gain hate
-		self.hate = self.hate + 5
-
+		self:incHate(5)
 
 		game:playSoundNear(self, "talents/teleport")
 		return true
@@ -110,8 +118,8 @@ newTalent{
 	info = function(self, t)
 		local heal = t.getHeal(self, t)
 		local phase = t.getPhase(self,t)
-		return([[You instantly swap places with your demon. This heals both of you for %d life and you gain 5 hate.
-		Afterwards, your demon and yourself will be out of phase for 3 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
+		return([[You instantly swap places with your demon if it is within range. This heals both of you for %d life and you gain 5 hate.
+		Afterwards, your demon and yourself will be out of phase for 5 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
 		The amount healed and out of phase bonuses will increase with your Mindpower.]]):tformat(heal, phase, phase, phase)
 	end,
 }
@@ -130,14 +138,19 @@ newTalent{
 	getSpeed = function(self, t) return self:combatTalentStatDamage(t, "wil", 0.1, 1.1) end,
 	getPower = function(self, t) return self:getTalentLevel(t) end,
 	activate = function(self, t)
-		self.max_life = self.max_life * 0.9 --10% life cost
 		return {
+			life = self:addTemporaryValue("max_life", -self.max_life * 0.1), --10% max life cost
 			speed = self:addTemporaryValue("movement_speed", t.getSpeed(self, t)),
 			power = self:addTemporaryValue("combat_mindpower", t.getPower(self, t))
 		}
 	end,
-	deactivate = function(self, t, p) -- luacheck: ignore 212
-		self.max_life = self.max_life * 1.1 --10% life cost
+	deactivate = function(self, t, p)
+		if p.life then
+			self:removeTemporaryValue("max_life", p.life)
+		else
+			-- Sustained before v1.2.6, which took the life with max_life * 0.9
+			self.max_life = self.max_life / 0.9
+		end
 		self:removeTemporaryValue("movement_speed", p.speed)
 		self:removeTemporaryValue("combat_mindpower", p.power)
 		return true
@@ -145,7 +158,7 @@ newTalent{
 	info = function(self, t)
 		return([[You sacrifice 10%% of your max life in return for speed and power.
 		While sustained you gain %d%% movement speed and increase your Mindpower by %d.
-		The speed bonus will increase with your Willpower.]]):tformat(t.getSpeed(self, t)*100, t.getPower(self, t)*5)
+		The speed bonus will increase with your Willpower.]]):tformat(t.getSpeed(self, t)*100, t.getPower(self, t))
 	end,
 }
 
