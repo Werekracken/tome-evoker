@@ -7,7 +7,7 @@ weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
 homepage = "https://te4.org/user/102798/addons"
-description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight and fire damage and evokes both shadows and a demon to serve you.
+description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight damage and evokes a demon to serve you.
 
 It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 
@@ -30,12 +30,12 @@ You also use your knowledge of the demonic arts to passively obtain unlife, maki
 The amount of unlife and the chance to daze increases with your Mindpower.
 
 Demon Portal:
-You instantly swap places with your demon. This heals both of you for %d life and you gain 5 hate.
-Afterwards, your demon and yourself will be out of phase for 3 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
+You instantly swap places with your demon if it is within range. This heals both of you for %d life and you gain 5 hate.
+Afterwards, your demon and yourself will be out of phase for 5 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
 The amount healed and out of phase bonuses will increase with your Mindpower.
 
 Speed Demon:
-You sacrifice 10%% of your max health in return for speed and power.
+You sacrifice 10%% of your max life in return for speed and power.
 While sustained you gain %d%% movement speed and increase your Mindpower by %d.
 The speed bonus will increase with your Willpower.
 
@@ -59,7 +59,7 @@ corruption/fearfire - locked
 
 Summon Demon:
 Summon a demon by sacrificing 50%% of your current health. Your demon's primary stat will be improved by %d, its two secondary stats by %d.
-At talent level one, you may summon an fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
+At talent level one, you may summon a fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
 Summoned demons can only be maintained up to a range of %d, and will rematerialize next to you if this range is exceeded.
 Only one summoned demon may be active at a time, and the stat bonuses will improve with your Spellpower.
 
@@ -69,12 +69,13 @@ You now gain %d%% spell speed while Summoned Demon: Imp is active, %d%% resist a
 These bonuses scale with your Spellpower.
 
 Flame Fury:
-You sacrifice 10%% of your current health channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
+You sacrifice 10%% of your current health to channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
 The damage will increase with your Spellpower.
 
 Improved Summoning:
-Your summoned demons are more powerful and know new talents at talent level %d.
-Imp: Flame Shock, Firestorm, and Burning Hex.
+As you improve your skill at summoning your summoned demons learn new talents and use them at an increased level.
+Your demons learn their first talent with 1 point in this talent, their second with 3 points and their third with 5 points. Each talent's level rises with your talent level in Improved Summoning.
+Imp: Flameshock, Fire Storm, and Burning Hex.
 Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 Uruivellas: Rush, Draining Assault, and Blindside.
 As your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).

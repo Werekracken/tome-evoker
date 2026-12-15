@@ -17,12 +17,14 @@
 
 ---
 
-This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight and fire damage and evokes both shadows and a demon to serve you.
-You can hurt, heal, and have no effect on your demons and shadows differently with different spells. Learning how to work with and around your minions will be key.
+This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight damage and evokes a demon to serve you.
+You can hurt, heal, and have no effect on your demons differently with different spells. Learning how to work with and around your minions will be key.
 __NOTE:__ This addon requires that you have the Ashes DLC active.
 
 [Github](https://github.com/Werekracken/tome-evoker)
+
 [Download](https://te4.org/games/addons/tome/evoker)
+
 [Forum](https://forums.te4.org/viewtopic.php?f=50&t=52022)
 
 ## Generic talents
@@ -43,13 +45,13 @@ The amount of unlife and the chance to daze increases with your Mindpower.
 
 #### __Demon Portal__
 
-You instantly swap places with your demon. This heals both of you for %d life and you gain 5 hate.
-Afterwards, your demon and yourself will be out of phase for 3 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
+You instantly swap places with your demon if it is within range. This heals both of you for %d life and you gain 5 hate.
+Afterwards, your demon and yourself will be out of phase for 5 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
 The amount healed and out of phase bonuses will increase with your Mindpower.
 
 #### __Speed Demon__
 
-You sacrifice 10%% of your max health in return for speed and power.
+You sacrifice 10%% of your max life in return for speed and power.
 While sustained you gain %d%% movement speed and increase your Mindpower by %d.
 The speed bonus will increase with your Willpower.
 
@@ -76,7 +78,7 @@ corruption/fearfire - locked
 #### __Summon Demon__
 
 Summon a demon by sacrificing 50%% of your current health. Your demon's primary stat will be improved by %d, its two secondary stats by %d.
-At talent level one, you may summon an fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
+At talent level one, you may summon a fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
 Summoned demons can only be maintained up to a range of %d, and will rematerialize next to you if this range is exceeded.
 Only one summoned demon may be active at a time, and the stat bonuses will improve with your Spellpower.
 
@@ -88,13 +90,14 @@ These bonuses scale with your Spellpower.
 
 #### __Flame Fury__
 
-You sacrifice 10%% of your current health channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
+You sacrifice 10%% of your current health to channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
 The damage will increase with your Spellpower.
 
 #### __Improved Summoning__
 
-Your summoned demons are more powerful and know new talents at talent level %d.
-Imp: Flame Shock, Firestorm, and Burning Hex.
+As you improve your skill at summoning your summoned demons learn new talents and use them at an increased level.
+Your demons learn their first talent with 1 point in this talent, their second with 3 points and their third with 5 points. Each talent's level rises with your talent level in Improved Summoning.
+Imp: Flameshock, Fire Storm, and Burning Hex.
 Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 Uruivellas: Rush, Draining Assault, and Blindside.
 As your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).
