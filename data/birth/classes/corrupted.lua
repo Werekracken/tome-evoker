@@ -1,3 +1,13 @@
+-- Start like the Ashes of Urh'Rok Defilers: reuse the Demonologist's start check,
+-- which sends eligible races to the Searing Halls. It is looked up when the
+-- character is born because the Ashes birth file may load after this one.
+local function start_zone(self)
+	local Birther = require "engine.Birther"
+	local demonologist = Birther:getBirthDescriptor("subclass", "Demonologist")
+	local check = demonologist and demonologist.copy and demonologist.copy.class_start_check
+	if check then check(self) end
+end
+
 newBirthDescriptor{
 	type = "subclass",
 	name = "Evoker",
@@ -9,7 +19,7 @@ newBirthDescriptor{
 		_t"#GOLD#Stat modifiers:",
 		_t"#LIGHT_BLUE# * +0 Strength, +0 Dexterity, +3 Constitution",
 		_t"#LIGHT_BLUE# * +3 Magic, +3 Willpower, +0 Cunning",
-		_t"#GOLD#Life per level:#LIGHT_BLUE# +2",
+		_t"#GOLD#Life per level:#LIGHT_BLUE# -1",
 	},
 	power_source = {arcane=true},
 	stats = { mag=3, wil=3, con=3 },
