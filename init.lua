@@ -7,7 +7,7 @@ weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
 homepage = "https://te4.org/user/102798/addons"
-description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight damage and evokes a demon to serve you.
+description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs half of your current life.
 
 It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 
@@ -24,24 +24,24 @@ cursed/cursed-aura - optional
 -Cursed/Diabolical:
 
 Demonic Pulse:
-You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius %d.
-All minions in the pulse gain 25%% global action speed for %d turns and the pulse will attempt to daze all foes for %d turns.
-You also use your knowledge of the demonic arts to passively obtain unlife, making it so that you only die when your life reaches -%d.
-The amount of unlife and the chance to daze increases with your Mindpower.
+You sacrifice 10% of your current life to send out a pulse of demonic energy in radius X.
+Your demon gains 25% global speed for X turns if it is in the pulse, and the pulse tries to daze all foes in it for X turns.
+You also use your knowledge of the demonic arts to passively obtain unlife, so you only die when your life reaches -X.
+The amount of unlife and the chance to daze increase with your Mindpower.
 
 Demon Portal:
-You instantly swap places with your demon if it is within range. This heals both of you for %d life and you gain 5 hate.
-Afterwards, your demon and yourself will be out of phase for 5 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
-The amount healed and out of phase bonuses will increase with your Mindpower.
+You instantly swap places with your demon if it is within range. This heals both of you for X life, and you gain 5 hate.
+Afterwards, you and your demon are out of phase for 5 turns: new negative status effects last X% less, defense is increased by X and all resistances by X%.
+The healing and the out of phase bonuses will increase with your Mindpower.
 
 Speed Demon:
-You sacrifice 10%% of your max life in return for speed and power.
-While sustained you gain %d%% movement speed and increase your Mindpower by %d.
+You sacrifice 10% of your max life in return for speed and power.
+While sustained you gain X% movement speed and increase your Mindpower by X.
 The speed bonus will increase with your Willpower.
 
 Abyssal Shield:
-Surround yourself with a defensive aura, increasing armor by %d, and inflicting %0.2f fire and %0.2f blight damage to all attacking foes.
-Additionally, your vim will enhance your defences, reducing all damage by %d%% of your current vim (currently %d), but never reducing by more than half of the original damage. This will cost vim equal to 5%% of the damage blocked.
+Surround yourself with a defensive aura, increasing armor by X, and inflicting X fire and X blight damage to all attacking foes.
+Additionally, your vim will enhance your defenses, reducing all damage by X% of your current vim (currently X), but never reducing by more than half of the original damage. This will cost vim equal to 5% of the damage blocked.
 The damage will scale with your Mindpower.
 
 ---Class talents
@@ -58,27 +58,27 @@ corruption/fearfire - locked
 -Corruption/Demon Summons:
 
 Summon Demon:
-Summon a demon by sacrificing 50%% of your current health. Your demon's primary stat will be improved by %d, its two secondary stats by %d.
-At talent level one, you may summon a fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
-Summoned demons can only be maintained up to a range of %d, and will rematerialize next to you if this range is exceeded.
-Only one summoned demon may be active at a time, and the stat bonuses will improve with your Spellpower.
+Lets you summon a demon by sacrificing 50% of your current life. Your demon's primary stat is improved by X and its two secondary stats by X.
+At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
+Your demon is always your level. If it gets more than X tiles away from you, it rematerializes near you.
+Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.
 
 Demon Unity:
-You now gain %d%% spell speed while Summoned Demon: Imp is active, %d%% resist all while Summoned Demon: Dúathedlen is active, and %d Mindpower while Summoned Demon: Uruivellas is active.
-(Takes effect upon summoning.)
+While your imp is summoned you gain X% spell speed, while your dúathedlen is summoned X% to all resistances, and while your uruivellas is summoned X Mindpower.
+(Takes effect when you summon the demon.)
 These bonuses scale with your Spellpower.
 
 Flame Fury:
-You sacrifice 10%% of your current health to channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
-The damage will increase with your Spellpower.
+You sacrifice 10% of your current life to channel the power of the Fearscape that resides in your demons. A wave of fire bursts from you in radius X, setting foes ablaze for X fire damage over 3 turns and trying to knock them back 3 tiles.
+The damage will increase with your Spellpower, and the chance to knock back with your Mindpower.
 
 Improved Summoning:
-As you improve your skill at summoning your summoned demons learn new talents and use them at an increased level.
-Your demons learn their first talent with 1 point in this talent, their second with 3 points and their third with 5 points. Each talent's level rises with your talent level in Improved Summoning.
+As you improve your skill at summoning, your demons learn new talents and use them at a higher level.
+Your demons learn their first talent at 1 point in this talent, their second at 3 points and their third at 5 points. Each talent's level rises with your talent level in Improved Summoning.
 Imp: Flameshock, Fire Storm, and Burning Hex.
 Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 Uruivellas: Rush, Draining Assault, and Blindside.
-As your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).
+As your Improved Summoning talent increases, so does the chance of your demons being summoned with improved gear (ego chance).
 
 
 ---Changelog
@@ -90,7 +90,7 @@ Updated for ToME 1.7.6.
 - Evokers now start in the Searing Halls like the other Ashes Defilers. Their starting life is raised from 90 to 110 and life per level from -1 to +0, since playtesting showed them dying too easily (new characters only).
 - Improved Summoning now teaches demon talents at 1, 3 and 5 points as described (the third came at 4 points), and Summon Demon unlocks demons at 1, 3 and 5 points whatever your tree mastery.
 - Demons are at least tiny below level 10, and life sacrifices no longer heal you while you are below 0 life.
-- Fixed the dúathedlen and uruivellas descriptions.
+- Fixed the dúathedlen and uruivellas descriptions, and made all talent descriptions clearer and consistent: they say life instead of health, Demon Unity names your demons correctly, and Flame Fury mentions that its knockback uses your Mindpower.
 - The class is no longer added when Ashes of Urh'Rok is not active.
 - Raised max hate from 30 to 50 (new characters only). This also softens the healing penalty from Unnatural Body, which scales with hate.
 - Toned down Demonic Pulse: its radius is now 3 to 5 (was 10) and its daze lasts 2 to 5 turns (was 4 to 11).

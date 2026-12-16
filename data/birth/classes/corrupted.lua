@@ -13,7 +13,7 @@ newBirthDescriptor{
 	name = "Evoker",
 	desc = {
 		_t"Evokers are both corrupted and cursed.",
-		_t"They are a magic class that does blight and darkness damage and evokes a demon minion.",
+		_t"They are a magic class that does blight, fire and darkness damage and evokes a demon minion. Summoning a demon costs half of your current life.",
 		_t"Their most important stats are Magic and Willpower.",
 		_t"It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.",
 		_t"#GOLD#Stat modifiers:",

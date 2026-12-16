@@ -228,7 +228,7 @@ newTalent{
 		-- Find space
 		local x, y = util.findFreeGrid(self.x, self.y, 5, true, {[Map.ACTOR]=true})
 		if not x then
-			game.logPlayer(self, "Not enough space to summon!")
+			game.logPlayer(self, _t"Not enough space to summon!")
 			return
 		end
 
@@ -305,7 +305,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		local stat = t.getStatBonus(self)
-		return ([[Summons a fire casting imp by sacrificing 50%% of your current health. The imp knows Flame and Controlled Phase Door, and has +%d Magic, +%d Cunning, and +%d Willpower.
+		return ([[Summons a fire-casting imp by sacrificing 50%% of your current life. The imp knows Flame, has a Controlled Phase Door rune, and has +%d Magic, +%d Cunning, and +%d Willpower.
 		Activating this talent will put all other demon summons on cooldown.
 		The stat bonuses will improve with your Spellpower.]]):tformat(stat, stat/2, stat/2)
 	end,
@@ -333,7 +333,7 @@ newTalent{
 		-- Find space
 		local x, y = util.findFreeGrid(self.x, self.y, 5, true, {[Map.ACTOR]=true})
 		if not x then
-			game.logPlayer(self, "Not enough space to summon!")
+			game.logPlayer(self, _t"Not enough space to summon!")
 			return
 		end
 
@@ -413,7 +413,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		local stat = t.getStatBonus(self)
-		return ([[Summons a shadow demon by sacrificing 50%% of your current health. The dúathedlen can see through shadows, knows Shadowstep and Counter Attack, and has +%d Dexterity, +%d Cunning, and +%d Magic.
+		return ([[Summons a shadow demon by sacrificing 50%% of your current life. The dúathedlen can see through shadows, knows Shadowstep and Counter Attack, and has +%d Dexterity, +%d Cunning, and +%d Magic.
 		Activating this talent will put all other demon summons on cooldown.
 		The stat bonuses will improve with your Spellpower.]]):tformat(stat, stat/2, stat/2)
 	end,
@@ -441,7 +441,7 @@ newTalent{
 		-- Find space
 		local x, y = util.findFreeGrid(self.x, self.y, 5, true, {[Map.ACTOR]=true})
 		if not x then
-			game.logPlayer(self, "Not enough space to summon!")
+			game.logPlayer(self, _t"Not enough space to summon!")
 			return
 		end
 
@@ -520,7 +520,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		local stat = t.getStatBonus(self)
-		return ([[Summons a strong minotaur-like demon by sacrificing 50%% of your current health. The uruivellas has Acid Blood, knows Ruin, and has +%d Strength, +%d Magic, and +%d Constitution.
+		return ([[Summons a strong minotaur-like demon by sacrificing 50%% of your current life. The uruivellas has Acid Blood, knows Ruin, and has +%d Strength, +%d Magic, and +%d Constitution.
 		Activating this talent will put all other demon summons on cooldown.
 		The stat bonuses will improve with your Spellpower.]]):tformat(stat, stat/2, stat/2)
 	end,
@@ -562,10 +562,10 @@ newTalent{
 	info = function(self, t)
 		local bonus = t.getStatBonus(self, t)
 		local range = self:getTalentRange(t)
-		return([[Summon a demon by sacrificing 50%% of your current health. Your demon's primary stat will be improved by %d, its two secondary stats by %d.
-		At talent level one, you may summon a fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
-		Summoned demons can only be maintained up to a range of %d, and will rematerialize next to you if this range is exceeded.
-		Only one summoned demon may be active at a time, and the stat bonuses will improve with your Spellpower.]]):tformat(bonus, bonus/2, range)
+		return([[Lets you summon a demon by sacrificing 50%% of your current life. Your demon's primary stat is improved by %d and its two secondary stats by %d.
+		At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
+		Your demon is always your level. If it gets more than %d tiles away from you, it rematerializes near you.
+		Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.]]):tformat(bonus, bonus/2, range)
 	end,
 }
 
@@ -583,8 +583,8 @@ newTalent{
 		local speed = t.getSpeedPower(self, t)
 		local defense = t.getDefensePower(self, t)
 		local offense = t.getOffensePower(self, t)
-		return([[You now gain %d%% spell speed while Summoned Demon: Imp is active, %d%% resist all while Summoned Demon: Dúathedlen is active, and %d Mindpower while Summoned Demon: Uruivellas is active.
-		(Takes effect upon summoning.)
+		return([[While your imp is summoned you gain %d%% spell speed, while your dúathedlen is summoned %d%% to all resistances, and while your uruivellas is summoned %d Mindpower.
+		(Takes effect when you summon the demon.)
 		These bonuses scale with your Spellpower.]]):tformat(speed, defense, offense)
 	end,
 }
@@ -619,8 +619,8 @@ newTalent{
 	info = function(self, t)
 		local damage = t.getDamage(self, t)
 		local radius = self:getTalentRadius(t)
-		return ([[You sacrifice 10%% of your current health to channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
-		The damage will increase with your Spellpower.]]):tformat(radius, damDesc(self, DamageType.FIRE, damage))
+		return ([[You sacrifice 10%% of your current life to channel the power of the Fearscape that resides in your demons. A wave of fire bursts from you in radius %d, setting foes ablaze for %0.2f fire damage over 3 turns and trying to knock them back 3 tiles.
+		The damage will increase with your Spellpower, and the chance to knock back with your Mindpower.]]):tformat(radius, damDesc(self, DamageType.FIRE, damage))
 	end,
 }
 
@@ -633,11 +633,11 @@ newTalent{
 	require = demons_req4,
 	mode = "passive",
 	info = function(self, t)
-		return([[As you improve your skill at summoning your summoned demons learn new talents and use them at an increased level.
-		Your demons learn their first talent with 1 point in this talent, their second with 3 points and their third with 5 points. Each talent's level rises with your talent level in Improved Summoning (currently %d / %d / %d).
+		return([[As you improve your skill at summoning, your demons learn new talents and use them at a higher level.
+		Your demons learn their first talent at 1 point in this talent, their second at 3 points and their third at 5 points. Each talent's level rises with your talent level in Improved Summoning (currently %d / %d / %d).
 		Imp: Flameshock, Fire Storm, and Burning Hex.
 		Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 		Uruivellas: Rush, Draining Assault, and Blindside.
-		Also as your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).]]):tformat(improvedSummoningLevel(self, 0), improvedSummoningLevel(self, 2), improvedSummoningLevel(self, 4))
+		As your Improved Summoning talent increases, so does the chance of your demons being summoned with improved gear (ego chance).]]):tformat(improvedSummoningLevel(self, 0), improvedSummoningLevel(self, 2), improvedSummoningLevel(self, 4))
 	end,
 }

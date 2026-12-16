@@ -35,10 +35,10 @@ newTalent{
 		self:talentTemporaryValue(p, "die_at", -t.getDieAt(self, t))
 	end,
 	info = function(self, t)
-		return ([[You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius %d.
-		All minions in the pulse gain 25%% global action speed for %d turns and the pulse will attempt to daze all foes for %d turns.
-		You also use your knowledge of the demonic arts to passively obtain unlife, making it so that you only die when your life reaches -%d.
-		The amount of unlife and the chance to daze increases with your Mindpower.]]):
+		return ([[You sacrifice 10%% of your current life to send out a pulse of demonic energy in radius %d.
+		Your demon gains 25%% global speed for %d turns if it is in the pulse, and the pulse tries to daze all foes in it for %d turns.
+		You also use your knowledge of the demonic arts to passively obtain unlife, so you only die when your life reaches -%d.
+		The amount of unlife and the chance to daze increase with your Mindpower.]]):
 		tformat(self:getTalentRadius(t), t:_getSpeed(self), t:_getDaze(self), t.getDieAt(self, t))
 	end,
 }
@@ -66,11 +66,11 @@ newTalent{
 			if p and p.summon and not p.summon.dead and game.level:hasEntity(p.summon) then demon = p.summon break end
 		end
 		if not demon then
-			game.logPlayer(self, "You need a summoned demon to swap places with.")
+			game.logPlayer(self, _t"You need a summoned demon to swap places with.")
 			return
 		end
 		if core.fov.distance(self.x, self.y, demon.x, demon.y) > self:getTalentRange(t) then
-			game.logPlayer(self, "Your demon is too far away to swap places with.")
+			game.logPlayer(self, _t"Your demon is too far away to swap places with.")
 			return
 		end
 
@@ -118,9 +118,9 @@ newTalent{
 	info = function(self, t)
 		local heal = t.getHeal(self, t)
 		local phase = t.getPhase(self,t)
-		return([[You instantly swap places with your demon if it is within range. This heals both of you for %d life and you gain 5 hate.
-		Afterwards, your demon and yourself will be out of phase for 5 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
-		The amount healed and out of phase bonuses will increase with your Mindpower.]]):tformat(heal, phase, phase, phase)
+		return([[You instantly swap places with your demon if it is within range. This heals both of you for %d life, and you gain 5 hate.
+		Afterwards, you and your demon are out of phase for 5 turns: new negative status effects last %d%% less, defense is increased by %d and all resistances by %d%%.
+		The healing and the out of phase bonuses will increase with your Mindpower.]]):tformat(heal, phase, phase, phase)
 	end,
 }
 
@@ -191,7 +191,7 @@ newTalent{
 	end,
 	info = function(self, t)
 		return ([[Surround yourself with a defensive aura, increasing armor by %d, and inflicting %0.2f fire and %0.2f blight damage to all attacking foes.
-		Additionally, your vim will enhance your defences, reducing all damage by %d%% of your current vim (currently %d), but never reducing by more than half of the original damage. This will cost vim equal to 5%% of the damage blocked.
+		Additionally, your vim will enhance your defenses, reducing all damage by %d%% of your current vim (currently %d), but never reducing by more than half of the original damage. This will cost vim equal to 5%% of the damage blocked.
 		The damage will scale with your Mindpower.]]):
 		tformat(
 			t.statBonus(self, t),
