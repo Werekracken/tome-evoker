@@ -68,11 +68,42 @@ local function payLife(self, fraction)
 	if self.life > 0 then self.life = self.life * (1 - fraction) end
 end
 
+-- Draw the demon at a size that matches its size category. Each sprite is drawn
+-- for the demon's usual size (wk_native_size); every size step away from it
+-- scales the sprite by 15%, up to wk_max_scale. Nekarcos's Visible Size
+-- Categories addon scales every actor itself, so when it is loaded it does the
+-- scaling instead and is only told to update.
+local function updateDemonSprite(m)
+	if m.nekaSizeScaling then
+		m:nekaSizeScaling()
+		return
+	end
+	local scale = util.bound(1 + 0.15 * (m.size_category - (m.wk_native_size or 3)), 0.3, m.wk_max_scale or 2)
+	-- Scaled sprites grow from their top-left corner: keep them centred with
+	-- their feet on the demon's tile.
+	local function place(d)
+		d.display_scale = scale
+		d.display_x = (1 - scale) / 2
+		d.display_y = 1 - (d.display_h or 1) * scale
+	end
+	if m.add_mos then
+		for _, d in ipairs(m.add_mos) do place(d) end
+	else
+		place(m)
+	end
+	m:removeAllMOs()
+	if m.x and game.level then game.level.map:updateMap(m.x, m.y) end
+end
+
 -- Bring the level-based parts of a demon up to its current level, as if it had
 -- just been summoned: size, talents that scale every 10 levels, and the
 -- defense or armor it gets every 5 levels.
 local function updateDemonLevelBonuses(m)
 	m.size_category = math.max(1, math.floor(m.level/10))
+	if m.wk_sprite_size ~= m.size_category then
+		m.wk_sprite_size = m.size_category
+		updateDemonSprite(m)
+	end
 	for tid, extra in pairs(m.wk_level_talents or {}) do
 		local want = math.ceil(m.level/10) + extra
 		local have = m:getTalentLevelRaw(tid)
@@ -206,7 +237,7 @@ newTalent{
 		local m = NPC.new{ _no_upvalues_check=true,
 			name = _t"summoned demon imp", summoner = self,
 			power_source = {arcane=true},
-			color=colors.DARK_RED, image = "npc/demon_minor_fire_imp.png",
+			color=colors.DARK_RED, image = "npc/demon_minor_fire_imp.png", wk_native_size = 1, wk_max_scale = 1,
 			shader = "shadow_simulacrum",
 			shader_args = { color = {0.4, 0.0, 0.0}, base = 0.7, time_factor = 10000 },
 			desc = _t[[A summoned demon imp. It appears ready for battle.]],
@@ -311,8 +342,7 @@ newTalent{
 		local m = NPC.new{ _no_upvalues_check=true,
 			name = _t"summoned demon dúathedlen", summoner = self,
 			power_source = {arcane=true},
-			--color=colors.DARK_GREY, image="invis.png", add_mos = {{image="npc/demon_major_duathedlen.png", display_h=2, display_y=-1}},
-			color=colors.DARK_GREY, image="invis.png", add_mos = {{image="npc/demon_major_duathedlen.png", display_h=1, display_y=-1}},
+			color=colors.DARK_GREY, image="invis.png", add_mos = {{image="npc/demon_major_duathedlen.png", display_h=2, display_y=-1}}, wk_native_size = 3,
 			shader = "shadow_simulacrum",
 			shader_args = { color = {0.1, 0.1, 0.1}, base = 0.9, time_factor = 10000 },
 			desc = _t[[A summoned shadow demon shrouded in shadows. It wields daggers and appears ready for battle.]],
@@ -420,7 +450,7 @@ newTalent{
 		local m = NPC.new{ _no_upvalues_check=true,
 			name = _t"summoned demon uruivellas", summoner = self,
 			power_source = {arcane=true},
-			color=colors.DARK_GREEN, image="invis.png", add_mos = {{image="npc/demon_major_uruivellas.png", display_h=2, display_y=-1}},
+			color=colors.DARK_GREEN, image="invis.png", add_mos = {{image="npc/demon_major_uruivellas.png", display_h=2, display_y=-1}}, wk_native_size = 5,
 			shader = "shadow_simulacrum",
 			shader_args = { color = {0.3, 0.3, 0.0}, base = 0.3, time_factor = 10000 },
 			desc = _t[[A summoned minotaur-like demon wielding a large rusty axe in both hands and clad in soiled heavy armor. It appears ready for battle.]],
