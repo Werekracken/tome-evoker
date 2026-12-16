@@ -2,7 +2,7 @@ long_name = "Evoker"
 short_name = "evoker"
 for_module = "tome"
 version = {1,7,6}
-addon_version = {1,2,6}
+addon_version = {1,2,7}
 weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
@@ -60,7 +60,7 @@ corruption/fearfire - locked
 Summon Demon:
 Lets you summon a demon by sacrificing 50% of your current life. Your demon's primary stat is improved by X and its two secondary stats by X.
 At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
-Your demon is always your level. If it gets more than X tiles away from you, it rematerializes near you.
+Your demon is always your level, and its kills give you hate as if they were your own. If it gets more than X tiles away from you, it rematerializes near you.
 Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.
 
 Demon Unity:
@@ -82,6 +82,9 @@ As your Improved Summoning talent increases, so does the chance of your demons b
 
 
 ---Changelog
+v1.2.7
+Your demon's kills now give you the same hate as your own kills, including the bonus for elites and bosses, instead of half.
+
 v1.2.6
 Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.
 
