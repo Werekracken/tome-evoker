@@ -38,7 +38,7 @@ if not Talents.talents_types_def["corruption/demon-summons"] then
     newTalentType{ allow_random=true, no_silence=true, is_spell=true, type="corruption/demon-summons", name = _t"demon summons", description = _t"Summon a demon to do your bidding." }
     load("/data-evoker/talents/corruptions/demon-summons.lua")
 end
-if not Talents.talents_types_def["cursed/diabolical"] then
-    newTalentType{ allow_random=true, no_silence=true, is_mind=true, generic=true, type="cursed/diabolical", name = _t"diabolical", description = _t"You learn to manipulate a bit of the diabolic energy emanating from the Fearscape." }
-    load("/data-evoker/talents/cursed/diabolical.lua")
+if not Talents.talents_types_def["corruption/diabolical"] then
+    newTalentType{ allow_random=true, no_silence=true, is_spell=true, generic=true, type="corruption/diabolical", name = _t"diabolical", description = _t"You learn to manipulate a bit of the diabolic energy emanating from the Fearscape." }
+    load("/data-evoker/talents/corruptions/diabolical.lua")
 end
