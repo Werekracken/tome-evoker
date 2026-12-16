@@ -68,6 +68,37 @@ local function payLife(self, fraction)
 	if self.life > 0 then self.life = self.life * (1 - fraction) end
 end
 
+-- Bring the level-based parts of a demon up to its current level, as if it had
+-- just been summoned: size, talents that scale every 10 levels, and the
+-- defense or armor it gets every 5 levels.
+local function updateDemonLevelBonuses(m)
+	m.size_category = math.max(1, math.floor(m.level/10))
+	for tid, extra in pairs(m.wk_level_talents or {}) do
+		local want = math.ceil(m.level/10) + extra
+		local have = m:getTalentLevelRaw(tid)
+		if want > have then m:learnTalent(tid, true, want - have) end
+	end
+	local bonus = math.floor(m.level/5)
+	if m.wk_level_def then
+		m.combat_def = m.combat_def + bonus - (m.wk_def_bonus or 0)
+		m.wk_def_bonus = bonus
+	end
+	if m.wk_level_armor then
+		m.combat_armor = m.combat_armor + bonus - (m.wk_armor_bonus or 0)
+		m.wk_armor_bonus = bonus
+	end
+end
+
+-- Keep the active demon at its summoner's level (registered while its sustain is active)
+local function demonLevelup(self, t, new_level)
+	local p = self:isTalentActive(t.id)
+	local m = p and p.summon
+	if not m or m.dead then return end
+	m.max_level = self.max_level
+	m:forceLevelup(new_level)
+	updateDemonLevelBonuses(m)
+end
+
 -- Build our demon
 local function setupSummonedDemon(self, m, x, y, t)
 	-- Set up some basic stuff
@@ -125,7 +156,9 @@ local function setupSummonedDemon(self, m, x, y, t)
 
 	-- Add the demon to the level
 	m:resolve() m:resolve(nil, true)
+	m.max_level = self.max_level
 	m:forceLevelup(self.level)
+	updateDemonLevelBonuses(m)
 	game.zone:addEntity(game.level, m, "actor", x, y)
 	game.level.map:particleEmitter(x, y, 1, "generic_teleport", {rm=225, rM=255, gm=225, gM=255, bm=225, bM=255, am=35, aM=90})
 
@@ -154,6 +187,7 @@ newTalent{
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
+	callbackOnLevelup = demonLevelup,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -185,7 +219,8 @@ newTalent{
 			size_category = math.max(1, math.floor(self.level/10)),
 			max_life = resolvers.rngavg(70,80),
 			life_rating = 10,
-			combat_armor = 0, combat_def = math.floor(self.level/5),
+			combat_armor = 0, combat_def = 0, wk_level_def = true,
+			wk_level_talents = {[Talents.T_LIGHT_ARMOUR_TRAINING]=0, [Talents.T_STAFF_MASTERY]=0, [Talents.T_WEAPON_COMBAT]=0, [Talents.T_FLAME]=0},
 			inc_stats = {
 				cun = stat_bonus / 2,
 				mag = stat_bonus,
@@ -257,6 +292,7 @@ newTalent{
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
+	callbackOnLevelup = demonLevelup,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -290,6 +326,7 @@ newTalent{
 			max_life = resolvers.rngavg(100,120),
 			life_rating = 13,
 			combat_armor = 0, combat_def = 0,
+			wk_level_talents = {[Talents.T_LIGHT_ARMOUR_TRAINING]=0, [Talents.T_WEAPON_COMBAT]=0, [Talents.T_KNIFE_MASTERY]=0, [Talents.T_DARK_VISION]=0, [Talents.T_SHADOWSTEP]=0, [Talents.T_COUNTER_ATTACK]=0},
 			inc_stats = {
 				mag = stat_bonus / 2,
 				cun = stat_bonus / 2,
@@ -364,6 +401,7 @@ newTalent{
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
+	callbackOnLevelup = demonLevelup,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -395,7 +433,8 @@ newTalent{
 			size_category = math.max(1, math.floor(self.level/10)),
 			max_life = resolvers.rngavg(150,170),
 			life_rating = 16,
-			combat_armor = math.floor(self.level/5), combat_def = 0,
+			combat_armor = 0, combat_def = 0, wk_level_armor = true,
+			wk_level_talents = {[Talents.T_ARMOUR_TRAINING]=1, [Talents.T_WEAPON_COMBAT]=0, [Talents.T_WEAPONS_MASTERY]=0, [Talents.T_RUIN]=0, [Talents.T_ACID_BLOOD]=0},
 			inc_stats = {
 				str = stat_bonus,
 				mag = stat_bonus / 2,
