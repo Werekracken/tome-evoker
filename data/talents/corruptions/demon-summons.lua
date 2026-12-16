@@ -130,17 +130,25 @@ local function demonLevelup(self, t, new_level)
 	updateDemonLevelBonuses(m)
 end
 
--- Kills by the active demon give its summoner the same hate as their own kills,
--- including the bonuses for elites, bosses and higher level foes (registered while its sustain is active)
-local function demonKillHate(self, t, src, victim)
+-- Kills by the active demon give its summoner half the vim of their own kills
+-- (Willpower * 0.5 + 1, times the victim's rank); the demon takes the rest as
+-- its due (registered while its sustain is active). The demon's due on all vim
+-- gain (superload/mod/class/Actor.lua) then halves this again, to a quarter.
+local DEMON_KILL_VIM_SHARE = 0.5
+local function demonKillVim(self, t, src, victim)
 	local p = self:isTalentActive(t.id)
-	if not p or p.summon ~= src or src.summoner_hate_per_kill or not self:knowTalent(self.T_HATE_POOL) then return end
-	local before = self:getHate()
-	self:callTalent(self.T_HATE_POOL, "on_kill", victim)
-	local gain = self:getHate() - before
-	if gain >= 1 then
-		game.logPlayer(self, _t"%s feeds you hate from its latest victim. (+%d hate)", src:getName():capitalize(), gain)
-	end
+	if not p or p.summon ~= src or not self:knowTalent(self.T_VIM_POOL) then return end
+	if not victim or self:reactionToward(victim) > 0 then return end
+	local gain = (self:getWil() * 0.5 + 1) * (victim.rank or 1) * DEMON_KILL_VIM_SHARE
+	-- On tick end, like the game's own vim on kill, so a talent's cost is paid first
+	game:onTickEnd(function()
+		local before = self:getVim()
+		self:incVim(gain)
+		local got = self:getVim() - before
+		if got >= 1 then
+			game.logPlayer(self, _t"%s feeds you vim from its latest victim. (+%d vim)", src:getName():capitalize(), got)
+		end
+	end)
 end
 
 -- Build our demon
@@ -227,14 +235,13 @@ newTalent{
 	points = 5,
 	require = demons_req1,
 	sustain_vim = 40,
-	sustain_hate = 10,
 	mode = "sustained",
 	no_sustain_autoreset = true,
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
-	callbackOnSummonKill = demonKillHate,
+	callbackOnSummonKill = demonKillVim,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -332,14 +339,13 @@ newTalent{
 	points = 5,
 	require = demons_req1,
 	sustain_vim = 40,
-	sustain_hate = 10,
 	mode = "sustained",
 	no_sustain_autoreset = true,
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
-	callbackOnSummonKill = demonKillHate,
+	callbackOnSummonKill = demonKillVim,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -440,14 +446,13 @@ newTalent{
 	points = 5,
 	require = demons_req1,
 	sustain_vim = 40,
-	sustain_hate = 10,
 	mode = "sustained",
 	no_sustain_autoreset = true,
 	cooldown = 5,
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
-	callbackOnSummonKill = demonKillHate,
+	callbackOnSummonKill = demonKillVim,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -577,7 +582,7 @@ newTalent{
 		local range = self:getTalentRange(t)
 		return([[Lets you summon a demon by sacrificing 50%% of your current life. Your demon's primary stat is improved by %d and its two secondary stats by %d.
 		At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
-		Your demon is always your level, and its kills give you hate as if they were your own. If it gets more than %d tiles away from you, it rematerializes near you.
+		Your demon is always your level, and it takes its due: while it is summoned, all vim you gain is halved. Its kills give you vim too, a quarter of what your own kill would. If it gets more than %d tiles away from you, it rematerializes near you.
 		Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.]]):tformat(bonus, bonus/2, range)
 	end,
 }
@@ -609,7 +614,6 @@ newTalent{
 	points = 5,
 	require = demons_req3,
 	vim = 10,
-	hate = 5,
 	cooldown = 10,
 	tactical = { ATTACKAREA = 2, DISABLE = 2, ESCAPE = 2 },
 	direct_hit = true,
