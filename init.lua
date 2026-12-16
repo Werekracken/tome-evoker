@@ -87,7 +87,7 @@ Updated for ToME 1.7.6.
 - Fixed Demon Unity so its bonuses grow with your points in it (they were stuck at their level 1 values).
 - Fixed Speed Demon taking 1% of your max life for good each time you turned it off. Its description now shows the real Mindpower bonus.
 - Demon Portal only swaps with your demon when it is within range, no longer overfills hate, and its description now says 5 turns of out of phase.
-- Evokers now start in the Searing Halls like the other Ashes Defilers, and the class description shows the real life per level (-1).
+- Evokers now start in the Searing Halls like the other Ashes Defilers. Their starting life is raised from 90 to 110 and life per level from -1 to +0, since playtesting showed them dying too easily (new characters only).
 - Improved Summoning now teaches demon talents at 1, 3 and 5 points as described (the third came at 4 points), and Summon Demon unlocks demons at 1, 3 and 5 points whatever your tree mastery.
 - Demons are at least tiny below level 10, and life sacrifices no longer heal you while you are below 0 life.
 - Fixed the dúathedlen and uruivellas descriptions.

@@ -19,7 +19,7 @@ newBirthDescriptor{
 		_t"#GOLD#Stat modifiers:",
 		_t"#LIGHT_BLUE# * +0 Strength, +0 Dexterity, +3 Constitution",
 		_t"#LIGHT_BLUE# * +3 Magic, +3 Willpower, +0 Cunning",
-		_t"#GOLD#Life per level:#LIGHT_BLUE# -1",
+		_t"#GOLD#Life per level:#LIGHT_BLUE# +0",
 	},
 	power_source = {arcane=true},
 	stats = { mag=3, wil=3, con=3 },
@@ -47,7 +47,7 @@ newBirthDescriptor{
 	},
 	copy = {
 		class_start_check = start_zone,
-		max_life = 90,
+		max_life = 110,
 		max_hate = 50,
 		resolvers.auto_equip_filters{
 			MAINHAND = {type="weapon", subtype="staff"},
@@ -67,7 +67,7 @@ newBirthDescriptor{
 		chooseCursedAuraTree = true,
 	},
 	copy_add = {
-		life_rating = -1,
+		life_rating = 0,
 		unused_talents = 2,
 		unused_generics = 1,
 	},
