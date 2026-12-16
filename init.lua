@@ -86,16 +86,7 @@ v1.2.6
 Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.
 
 v1.2.5
-This is an overhaul of the class because it didn't feel as good to play and balanced as I wanted it to.
-- Increased max hate a little. It's still a small pool, but doesn't feel as punishing.
-- Increased the level and stat requirements across the board for the Diabolical and Demon Summons trees. Now new demons and levels in Improved Summoming feel special.
-- Took out both shadows trees and Black Magic. Added Darkness, Vim, and Doom Covenant (locked) trees. Locked Fearfire. Took out Torment so that you have to wait to use higher vim cost skill until you have more vim in your pool, or use your life with Bloodcasting.
-- Made demon summons immune to fear and tweaked their life, armor, and defense to give them a bit more survivability.
-- Changed demon summons to start off tiny and grow as you level which is fun with Nekarcos's Visible Size Categories. Without Nekarcos's addon the dúathedlen and uruivellas will be graphically very large even if their size=tiny.
-- Changed the Imp's Improved Summoning skills.
-- Toned down Improved Summoning so that demons only get one skill with the 1st point, improve that skill with the 2nd, get a second skill and improve the first skill with the 3rd point, improve them both with the 4th point, and get a third skill and improve the previous two skills with the 5th point.
-- Changed the wretch to an uruivellas (minotaur-like demon) and gave it a 2Her to help differentiate it from the dúathedlen (shadow demon).
-- Fixed the dúathedlen image.
+An overhaul of the class to make it play better and feel more balanced. Swapped the shadows and Black Magic trees for Darkness, Vim and a locked Doom Covenant, locked Fearfire, and took out Torment. Raised max hate a little and the requirements for the Diabolical and Demon Summons trees. Demons are now fear immune and sturdier, start tiny and grow as you level, and learn their Improved Summoning talents more gradually. The wretch is replaced by the uruivellas, the imp has new Improved Summoning talents, and the dúathedlen image is fixed.
 
 v1.2.4
 Reduced pre-req for Blighted Summoning to apply to demons. Fixed imp sometimes missing equipment. Fixed ego chances for demon equipment. Increased imp defense. Gave dúathedlen a regen talent. Added out-of-phase to Demon Portal. Set demon speed equal to yours. Took out some preset talent points to let you spend them as you want. Made Evoker life rating equal to the highest mage (alchemist). Balanced imp phase door. Some hate balancing.
