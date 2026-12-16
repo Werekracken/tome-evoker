@@ -69,7 +69,7 @@ local function payLife(self, fraction)
 end
 
 -- Draw the demon at a size that matches its size category. Each sprite is drawn
--- for the demon's usual size (wk_native_size); every size step away from it
+-- full size at its wk_native_size (the imp only at huge); every size step away from it
 -- scales the sprite by 15%, up to wk_max_scale. Nekarcos's Visible Size
 -- Categories addon scales every actor itself, so when it is loaded it does the
 -- scaling instead and is only told to update.
@@ -237,7 +237,7 @@ newTalent{
 		local m = NPC.new{ _no_upvalues_check=true,
 			name = _t"summoned demon imp", summoner = self,
 			power_source = {arcane=true},
-			color=colors.DARK_RED, image = "npc/demon_minor_fire_imp.png", wk_native_size = 1, wk_max_scale = 1,
+			color=colors.DARK_RED, image = "npc/demon_minor_fire_imp.png", wk_native_size = 5, wk_max_scale = 1,
 			shader = "shadow_simulacrum",
 			shader_args = { color = {0.4, 0.0, 0.0}, base = 0.7, time_factor = 10000 },
 			desc = _t[[A summoned demon imp. It appears ready for battle.]],
