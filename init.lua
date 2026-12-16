@@ -83,20 +83,7 @@ As your Improved Summoning talent increases, so does the chance of your demons b
 
 ---Changelog
 v1.2.6
-Updated for ToME 1.7.6.
-- Fixed Demon Unity so its bonuses grow with your points in it (they were stuck at their level 1 values).
-- Fixed Speed Demon taking 1% of your max life for good each time you turned it off. Its description now shows the real Mindpower bonus.
-- Demon Portal only swaps with your demon when it is within range, no longer overfills hate, and its description now says 5 turns of out of phase.
-- Evokers now start in the Searing Halls like the other Ashes Defilers. Their starting life is raised from 90 to 110 and life per level from -1 to +0, since playtesting showed them dying too easily (new characters only).
-- Improved Summoning now teaches demon talents at 1, 3 and 5 points as described (the third came at 4 points), and Summon Demon unlocks demons at 1, 3 and 5 points whatever your tree mastery.
-- Demons are at least tiny below level 10, and life sacrifices no longer heal you while you are below 0 life.
-- Fixed the dúathedlen and uruivellas descriptions, and made all talent descriptions clearer and consistent: they say life instead of health, Demon Unity names your demons correctly, and Flame Fury mentions that its knockback uses your Mindpower.
-- The class is no longer added when Ashes of Urh'Rok is not active.
-- Raised max hate from 30 to 50 (new characters only). This also softens the healing penalty from Unnatural Body, which scales with hate.
-- Toned down Demonic Pulse: its radius is now 3 to 5 (was 10) and its daze lasts 2 to 5 turns (was 4 to 11).
-- Your summoned demon is now always your level: it is no longer raised to the zone's level when summoned, and it levels up with you, growing in size and gaining its level-based talents, defense and armor, so you no longer need to resummon it. A demon that was already summoned before you updated needs one resummon.
-- Demon sprites now shrink and grow with their size without needing Nekarcos's Visible Size Categories (the imp starts small and reaches full size at huge, never growing past its tile). If that addon is loaded, it does the scaling instead and now keeps up as your demon grows.
-- Fixed the dúathedlen sprite being squashed and drawn one tile above the demon.
+Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.
 
 v1.2.5
 This is an overhaul of the class because it didn't feel as good to play and balanced as I wanted it to.
