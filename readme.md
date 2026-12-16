@@ -38,7 +38,7 @@ cursed/cursed-aura - optional
 
 #### __Demonic Pulse__
 
-You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius 10.
+You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius %d.
 All minions in the pulse gain 25%% global action speed for %d turns and the pulse will attempt to daze all foes for %d turns.
 You also use your knowledge of the demonic arts to passively obtain unlife, making it so that you only die when your life reaches -%d.
 The amount of unlife and the chance to daze increases with your Mindpower.
@@ -115,6 +115,8 @@ Updated for ToME 1.7.6.
 - Demons are at least tiny below level 10, and life sacrifices no longer heal you while you are below 0 life.
 - Fixed the dúathedlen and uruivellas descriptions.
 - The class is no longer added when Ashes of Urh'Rok is not active.
+- Raised max hate from 30 to 50 (new characters only). This also softens the healing penalty from Unnatural Body, which scales with hate.
+- Toned down Demonic Pulse: its radius is now 3 to 5 (was 10) and its daze lasts 2 to 5 turns (was 4 to 11).
 
 v1.2.5
 This is an overhaul of the class because it didn't feel as good to play and balanced as I wanted it to.

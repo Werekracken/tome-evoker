@@ -9,11 +9,11 @@ newTalent{
 	cooldown = 18,
 	tactical = { BUFF=2, DISABLE = {daze=2} },
 	range = 0,
-	radius = 10,
+	radius = function(self, t) return math.floor(self:combatTalentScale(t, 3, 5)) end,
 	target = function(self, t) return {type="ball", range=0, radius=self:getTalentRadius(t), ignore_nullify_all_friendlyfire=true} end,
 	requires_target = true,
 	getSpeed = function(self, t) return math.floor(self:combatTalentScale(t, 2, 5)) end,
-	getDaze = function(self, t) return math.floor(self:combatTalentScale(t, 4, 10)) end,
+	getDaze = function(self, t) return math.floor(self:combatTalentScale(t, 2, 5)) end,
 	getDieAt = function(self, t) return self:combatTalentMindDamage(t, 10, 200) end,
 	action = function(self, t)
 		local tg = self:getTalentTarget(t)
@@ -35,11 +35,11 @@ newTalent{
 		self:talentTemporaryValue(p, "die_at", -t.getDieAt(self, t))
 	end,
 	info = function(self, t)
-		return ([[You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius 10.
+		return ([[You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius %d.
 		All minions in the pulse gain 25%% global action speed for %d turns and the pulse will attempt to daze all foes for %d turns.
 		You also use your knowledge of the demonic arts to passively obtain unlife, making it so that you only die when your life reaches -%d.
 		The amount of unlife and the chance to daze increases with your Mindpower.]]):
-		tformat(t:_getSpeed(self), t:_getDaze(self), t.getDieAt(self, t))
+		tformat(self:getTalentRadius(t), t:_getSpeed(self), t:_getDaze(self), t.getDieAt(self, t))
 	end,
 }
 

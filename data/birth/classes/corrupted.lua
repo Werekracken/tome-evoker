@@ -48,7 +48,7 @@ newBirthDescriptor{
 	copy = {
 		class_start_check = start_zone,
 		max_life = 90,
-		max_hate = 30,
+		max_hate = 50,
 		resolvers.auto_equip_filters{
 			MAINHAND = {type="weapon", subtype="staff"},
 			OFFHAND = {special=function(e, filter) -- only allow if there is a 1H weapon in MAINHAND
