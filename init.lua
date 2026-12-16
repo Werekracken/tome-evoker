@@ -2,7 +2,7 @@ long_name = "Evoker"
 short_name = "evoker"
 for_module = "tome"
 version = {1,7,6}
-addon_version = {1,2,7}
+addon_version = {1,3,0}
 weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
@@ -83,8 +83,11 @@ As your Improved Summoning talent increases, so does the chance of your demons b
 
 
 ---Changelog
+v1.3.0
+After tweaking hate gain in the last update, I realized that using the hate resource isn't what I want in this class; I just really liked the theme fit of some of the trees. I want this class to be about the power of corruption, black magic, the Fearscape, and summoning demons at the cost of your own vitality. So now Evokers no longer use hate at all. They keep the Darkness and Fears trees, but the talents cost vim instead, and while your demon is summoned it takes its due: all vim you gain is halved, and its kills give you a quarter of the vim your own kills would. Cursed Form is replaced by the Torment and Black Magic generic trees. You can still gain the Cursed Aura tree as the only cursed tie-in because it doesn't use hate. Speed Demon now gives its movement speed to your demon and the rest of your party too.
+
 v1.2.7
-Evokers no longer use hate. Their Darkness and Fears talents cost vim instead, and while your demon is summoned it takes its due: all vim you gain is halved, and its kills give you a quarter of the vim your own kills would. Diabolical is now a Corruption tree of spells. Cursed Form is replaced by the Torment and Black Magic generic trees, and you start with a point in Willful Tormenter instead of Unnatural Body. You can still gain the Cursed Aura tree. Speed Demon now gives its movement speed to your demon and the rest of your party too. Demon Portal no longer gives hate, and Demonic Pulse, Flame Fury and the demon summons no longer cost it.
+Your demon's kills now give you the same hate as your own kills, including the bonus for elites and bosses, instead of half.
 
 v1.2.6
 Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.
