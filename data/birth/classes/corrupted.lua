@@ -1,15 +1,25 @@
+-- Start like the Ashes of Urh'Rok Defilers: reuse the Demonologist's start check,
+-- which sends eligible races to the Searing Halls. It is looked up when the
+-- character is born because the Ashes birth file may load after this one.
+local function start_zone(self)
+	local Birther = require "engine.Birther"
+	local demonologist = Birther:getBirthDescriptor("subclass", "Demonologist")
+	local check = demonologist and demonologist.copy and demonologist.copy.class_start_check
+	if check then check(self) end
+end
+
 newBirthDescriptor{
 	type = "subclass",
 	name = "Evoker",
 	desc = {
 		_t"Evokers are both corrupted and cursed.",
-		_t"They are a magic class that does blight and darkness damage and evokes a demon minion.",
+		_t"They are a magic class that does blight, fire and darkness damage and evokes a demon minion. Summoning a demon costs a sacrifice of half of your current life.",
 		_t"Their most important stats are Magic and Willpower.",
 		_t"It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.",
 		_t"#GOLD#Stat modifiers:",
 		_t"#LIGHT_BLUE# * +0 Strength, +0 Dexterity, +3 Constitution",
 		_t"#LIGHT_BLUE# * +3 Magic, +3 Willpower, +0 Cunning",
-		_t"#GOLD#Life per level:#LIGHT_BLUE# +2",
+		_t"#GOLD#Life per level:#LIGHT_BLUE# +0",
 	},
 	power_source = {arcane=true},
 	stats = { mag=3, wil=3, con=3 },
@@ -37,8 +47,8 @@ newBirthDescriptor{
 	},
 	copy = {
 		class_start_check = start_zone,
-		max_life = 90,
-		max_hate = 30,
+		max_life = 110,
+		max_hate = 50,
 		resolvers.auto_equip_filters{
 			MAINHAND = {type="weapon", subtype="staff"},
 			OFFHAND = {special=function(e, filter) -- only allow if there is a 1H weapon in MAINHAND
@@ -57,7 +67,7 @@ newBirthDescriptor{
 		chooseCursedAuraTree = true,
 	},
 	copy_add = {
-		life_rating = -1,
+		life_rating = 0,
 		unused_talents = 2,
 		unused_generics = 1,
 	},

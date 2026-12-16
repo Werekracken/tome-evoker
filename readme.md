@@ -17,12 +17,14 @@
 
 ---
 
-This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight and fire damage and evokes both shadows and a demon to serve you.
-You can hurt, heal, and have no effect on your demons and shadows differently with different spells. Learning how to work with and around your minions will be key.
+This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs a sacrifice of half of your current life.
+It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 __NOTE:__ This addon requires that you have the Ashes DLC active.
 
 [Github](https://github.com/Werekracken/tome-evoker)
+
 [Download](https://te4.org/games/addons/tome/evoker)
+
 [Forum](https://forums.te4.org/viewtopic.php?f=50&t=52022)
 
 ## Generic talents
@@ -36,27 +38,27 @@ cursed/cursed-aura - optional
 
 #### __Demonic Pulse__
 
-You sacrifice 10%% of your current health to send out a pulse of demonic energy in radius 10.
-All minions in the pulse gain 25%% global action speed for %d turns and the pulse will attempt to daze all foes for %d turns.
-You also use your knowledge of the demonic arts to passively obtain unlife, making it so that you only die when your life reaches -%d.
-The amount of unlife and the chance to daze increases with your Mindpower.
+You sacrifice 10% of your current life to send out a pulse of demonic energy in radius X.
+Your demon gains 25% global speed for X turns if it is in the pulse, and the pulse tries to daze all foes in it for X turns.
+You also use your knowledge of the demonic arts to passively obtain unlife, so you only die when your life reaches -X.
+The amount of unlife and the chance to daze increase with your Mindpower.
 
 #### __Demon Portal__
 
-You instantly swap places with your demon. This heals both of you for %d life and you gain 5 hate.
-Afterwards, your demon and yourself will be out of phase for 3 turns. In this state all new negative status effects duration is reduced by %d%%, your defense is increased by %d and all your resistances by %d%%.
-The amount healed and out of phase bonuses will increase with your Mindpower.
+You instantly swap places with your demon if it is within range. This heals both of you for X life, and you gain 5 hate.
+Afterwards, you and your demon are out of phase for 5 turns: new negative status effects last X% less, defense is increased by X and all resistances by X%.
+The healing and the out of phase bonuses will increase with your Mindpower.
 
 #### __Speed Demon__
 
-You sacrifice 10%% of your max health in return for speed and power.
-While sustained you gain %d%% movement speed and increase your Mindpower by %d.
+Reserves 10% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
+While sustained you gain X% movement speed and increase your Mindpower by X.
 The speed bonus will increase with your Willpower.
 
 #### __Abyssal Shield__
 
-Surround yourself with a defensive aura, increasing armor by %d, and inflicting %0.2f fire and %0.2f blight damage to all attacking foes.
-Additionally, your vim will enhance your defences, reducing all damage by %d%% of your current vim (currently %d), but never reducing by more than half of the original damage. This will cost vim equal to 5%% of the damage blocked.
+Surround yourself with a defensive aura, increasing armor by X, and inflicting X fire and X blight damage to all attacking foes.
+Additionally, your vim will enhance your defenses, reducing all damage by X% of your current vim (currently X), but never reducing by more than half of the original damage. This will cost vim equal to 5% of the damage blocked.
 The damage will scale with your Mindpower.
 
 ## Class talents
@@ -75,44 +77,38 @@ corruption/fearfire - locked
 
 #### __Summon Demon__
 
-Summon a demon by sacrificing 50%% of your current health. Your demon's primary stat will be improved by %d, its two secondary stats by %d.
-At talent level one, you may summon an fiery imp; at level three a shadowy dúathedlen; and at level five a grotesque uruivellas.
-Summoned demons can only be maintained up to a range of %d, and will rematerialize next to you if this range is exceeded.
-Only one summoned demon may be active at a time, and the stat bonuses will improve with your Spellpower.
+Lets you summon a demon by sacrificing 50% of your current life. Your demon's primary stat is improved by X and its two secondary stats by X.
+At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
+Your demon is always your level. If it gets more than X tiles away from you, it rematerializes near you.
+Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.
 
 #### __Demon Unity__
 
-You now gain %d%% spell speed while Summoned Demon: Imp is active, %d%% resist all while Summoned Demon: Dúathedlen is active, and %d Mindpower while Summoned Demon: Uruivellas is active.
-(Takes effect upon summoning.)
+While your imp is summoned you gain X% spell speed, while your dúathedlen is summoned X% to all resistances, and while your uruivellas is summoned X Mindpower.
+(Takes effect when you summon the demon.)
 These bonuses scale with your Spellpower.
 
 #### __Flame Fury__
 
-You sacrifice 10%% of your current health channel the power of Fearscape that resides in your demons and a wave of fire emanates from you knocking back foes within radius %d and setting them ablaze doing %0.2f fire damage over 3 turns.
-The damage will increase with your Spellpower.
+You sacrifice 10% of your current life to channel the power of the Fearscape that resides in your demons. A wave of fire bursts from you in radius X, setting foes ablaze for X fire damage over 3 turns and trying to knock them back 3 tiles.
+The damage will increase with your Spellpower, and the chance to knock back with your Mindpower.
 
 #### __Improved Summoning__
 
-Your summoned demons are more powerful and know new talents at talent level %d.
-Imp: Flame Shock, Firestorm, and Burning Hex.
+As you improve your skill at summoning, your demons learn new talents and use them at a higher level.
+Your demons learn their first talent at 1 point in this talent, their second at 3 points and their third at 5 points. Each talent's level rises with your talent level in Improved Summoning.
+Imp: Flameshock, Fire Storm, and Burning Hex.
 Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 Uruivellas: Rush, Draining Assault, and Blindside.
-As your Improved Summoning talent increases, so do the chances of your demons being summoned with improved gear (ego chance).
+As your Improved Summoning talent increases, so does the chance of your demons being summoned with improved gear (ego chance).
 
 ## Changelog
 
-v1.2.5
-This is an overhaul of the class because it didn't feel as good to play and balanced as I wanted it to.
+v1.2.6
+Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.
 
-- Increased max hate a little. It's still a small pool, but doesn't feel as punishing.
-- Increased the level and stat requirements across the board for the Diabolical and Demon Summons trees. Now new demons and levels in Improved Summoming feel special.
-- Took out both shadows trees and Black Magic. Added Darkness, Vim, and Doom Covenant (locked) trees. Locked Fearfire. Took out Torment so that you have to wait to use higher vim cost skill until you have more vim in your pool, or use your life with Bloodcasting.
-- Made demon summons immune to fear and tweaked their life, armor, and defense to give them a bit more survivability.
-- Changed demon summons to start off tiny and grow as you level which is fun with Nekarcos's Visible Size Categories. Without Nekarcos's addon the dúathedlen and uruivellas will be graphically very large even if their size=tiny.
-- Changed the Imp's Improved Summoning skills.
-- Toned down Improved Summoning so that demons only get one skill with the 1st point, improve that skill with the 2nd, get a second skill and improve the first skill with the 3rd point, improve them both with the 4th point, and get a third skill and improve the previous two skills with the 5th point.
-- Changed the wretch to an uruivellas (minotaur-like demon) and gave it a 2Her to help differentiate it from the dúathedlen (shadow demon).
-- Fixed the dúathedlen image.
+v1.2.5
+An overhaul of the class to make it play better and feel more balanced. Swapped the shadows and Black Magic trees for Darkness, Vim and a locked Doom Covenant, locked Fearfire, and took out Torment. Raised max hate a little and the requirements for the Diabolical and Demon Summons trees. Demons are now fear immune and sturdier, start tiny and grow as you level, and learn their Improved Summoning talents more gradually. The wretch is replaced by the uruivellas, the imp has new Improved Summoning talents, and the dúathedlen image is fixed.
 
 v1.2.4
 Reduced pre-req for Blighted Summoning to apply to demons. Fixed imp sometimes missing equipment. Fixed ego chances for demon equipment. Increased imp defense. Gave dúathedlen a regen talent. Added out-of-phase to Demon Portal. Set demon speed equal to yours. Took out some preset talent points to let you spend them as you want. Made Evoker life rating equal to the highest mage (alchemist). Balanced imp phase door. Some hate balancing.
