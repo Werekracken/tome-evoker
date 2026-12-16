@@ -130,6 +130,19 @@ local function demonLevelup(self, t, new_level)
 	updateDemonLevelBonuses(m)
 end
 
+-- Kills by the active demon give its summoner the same hate as their own kills,
+-- including the bonuses for elites, bosses and higher level foes (registered while its sustain is active)
+local function demonKillHate(self, t, src, victim)
+	local p = self:isTalentActive(t.id)
+	if not p or p.summon ~= src or src.summoner_hate_per_kill or not self:knowTalent(self.T_HATE_POOL) then return end
+	local before = self:getHate()
+	self:callTalent(self.T_HATE_POOL, "on_kill", victim)
+	local gain = self:getHate() - before
+	if gain >= 1 then
+		game.logPlayer(self, _t"%s feeds you hate from its latest victim. (+%d hate)", src:getName():capitalize(), gain)
+	end
+end
+
 -- Build our demon
 local function setupSummonedDemon(self, m, x, y, t)
 	-- Set up some basic stuff
@@ -221,6 +234,7 @@ newTalent{
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
+	callbackOnSummonKill = demonKillHate,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -260,7 +274,6 @@ newTalent{
 				wil = stat_bonus / 2,
 			},
 			resists = {[DamageType.FIRE] = 100},
-			summoner_hate_per_kill = self.hate_per_kill/2,
 			resolvers.talents{
 				[Talents.T_LIGHT_ARMOUR_TRAINING]= math.ceil(self.level/10),
 				[Talents.T_STAFF_MASTERY]= math.ceil(self.level/10),
@@ -326,6 +339,7 @@ newTalent{
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
+	callbackOnSummonKill = demonKillHate,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -366,7 +380,6 @@ newTalent{
 			},
 
 			resists = {[DamageType.DARKNESS] = 100},
-			summoner_hate_per_kill = self.hate_per_kill/2,
 
 			resolvers.talents{
 				[Talents.T_LIGHT_ARMOUR_TRAINING]= math.ceil(self.level/10),
@@ -434,6 +447,7 @@ newTalent{
 	range = 10,
 	no_unlearn_last = true,
 	callbackOnLevelup = demonLevelup,
+	callbackOnSummonKill = demonKillHate,
 	getStatBonus = function(self) local t = self:getTalentFromId(self.T_WK_SUMMON_DEMON) return t.getStatBonus(self, t) end,
 	activate = function(self, t)
 		cancelDemonSummons(self, t.id)
@@ -474,7 +488,6 @@ newTalent{
 			},
 
 			resists = {[DamageType.BLIGHT] = 100},
-			summoner_hate_per_kill = self.hate_per_kill/2,
 
 			resolvers.talents{
 				[Talents.T_ARMOUR_TRAINING]= 1 + math.ceil(self.level/10),
@@ -564,7 +577,7 @@ newTalent{
 		local range = self:getTalentRange(t)
 		return([[Lets you summon a demon by sacrificing 50%% of your current life. Your demon's primary stat is improved by %d and its two secondary stats by %d.
 		At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
-		Your demon is always your level. If it gets more than %d tiles away from you, it rematerializes near you.
+		Your demon is always your level, and its kills give you hate as if they were your own. If it gets more than %d tiles away from you, it rematerializes near you.
 		Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.]]):tformat(bonus, bonus/2, range)
 	end,
 }
