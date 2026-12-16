@@ -94,7 +94,7 @@ Updated for ToME 1.7.6.
 - The class is no longer added when Ashes of Urh'Rok is not active.
 - Raised max hate from 30 to 50 (new characters only). This also softens the healing penalty from Unnatural Body, which scales with hate.
 - Toned down Demonic Pulse: its radius is now 3 to 5 (was 10) and its daze lasts 2 to 5 turns (was 4 to 11).
-- Your summoned demon now levels up with you, growing in size and gaining its level-based talents, defense and armor, so you no longer need to resummon it. A demon that was already summoned before you updated needs one resummon.
+- Your summoned demon is now always your level: it is no longer raised to the zone's level when summoned, and it levels up with you, growing in size and gaining its level-based talents, defense and armor, so you no longer need to resummon it. A demon that was already summoned before you updated needs one resummon.
 - Demon sprites now shrink and grow with their size without needing Nekarcos's Visible Size Categories (the imp starts small and reaches full size at huge, never growing past its tile). If that addon is loaded, it does the scaling instead and now keeps up as your demon grows.
 - Fixed the dúathedlen sprite being squashed and drawn one tile above the demon.
 

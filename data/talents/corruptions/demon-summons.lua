@@ -190,6 +190,8 @@ local function setupSummonedDemon(self, m, x, y, t)
 	m.max_level = self.max_level
 	m:forceLevelup(self.level)
 	updateDemonLevelBonuses(m)
+	-- Keep the zone from raising the demon to its own level (zone level, plus up to 2) when it is added
+	m._actor_adjust_level_applied = true
 	game.zone:addEntity(game.level, m, "actor", x, y)
 	game.level.map:particleEmitter(x, y, 1, "generic_teleport", {rm=225, rM=255, gm=225, gM=255, bm=225, bM=255, am=35, aM=90})
 
