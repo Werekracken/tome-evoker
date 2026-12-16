@@ -17,7 +17,7 @@
 
 ---
 
-This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs half of your current life.
+This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs a sacrifice of half of your current life.
 It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 __NOTE:__ This addon requires that you have the Ashes DLC active.
 
@@ -51,7 +51,7 @@ The healing and the out of phase bonuses will increase with your Mindpower.
 
 #### __Speed Demon__
 
-You sacrifice 10% of your max life in return for speed and power.
+Reserves 10% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
 While sustained you gain X% movement speed and increase your Mindpower by X.
 The speed bonus will increase with your Willpower.
 

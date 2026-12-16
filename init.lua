@@ -7,7 +7,7 @@ weight = 2000
 author = {"Werekracken"}
 tags = {"Class", "class", "Evoker", "evoker", "Cursed", "cursed", "Corrupted", "corrupted", "Demon", "demon", "Summoner", "summoner"}
 homepage = "https://te4.org/user/102798/addons"
-description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs half of your current life.
+description = [[This adds a new Evoker class which is both corrupted and cursed (though it shows up under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs a sacrifice of half of your current life.
 
 It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 
@@ -35,7 +35,7 @@ Afterwards, you and your demon are out of phase for 5 turns: new negative status
 The healing and the out of phase bonuses will increase with your Mindpower.
 
 Speed Demon:
-You sacrifice 10% of your max life in return for speed and power.
+Reserves 10% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
 While sustained you gain X% movement speed and increase your Mindpower by X.
 The speed bonus will increase with your Willpower.
 

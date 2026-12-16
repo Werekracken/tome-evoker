@@ -156,7 +156,7 @@ newTalent{
 		return true
 	end,
 	info = function(self, t)
-		return([[You sacrifice 10%% of your max life in return for speed and power.
+		return([[Reserves 10%% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
 		While sustained you gain %d%% movement speed and increase your Mindpower by %d.
 		The speed bonus will increase with your Willpower.]]):tformat(t.getSpeed(self, t)*100, t.getPower(self, t))
 	end,
