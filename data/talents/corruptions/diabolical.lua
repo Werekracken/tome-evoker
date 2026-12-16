@@ -1,11 +1,10 @@
 newTalent{
 	name = "Demonic Pulse", short_name = "WK_DEMONIC_PULSE",
-	type = {"cursed/diabolical", 1},
+	type = {"corruption/diabolical", 1},
 	image = "talents/wk_over_mind.png",
 	points = 5,
 	require = diabolical_req1,
 	vim = 10,
-	hate = 7,
 	cooldown = 18,
 	tactical = { BUFF=2, DISABLE = {daze=2} },
 	range = 0,
@@ -45,12 +44,11 @@ newTalent{
 
 newTalent{
 	name = "Demon Portal", short_name = "WK_DEMON_PORTAL",
-	type = {"cursed/diabolical", 2},
+	type = {"corruption/diabolical", 2},
 	image = "talents/wk_demon_portal.png",
 	points = 5,
 	require = diabolical_req2,
 	vim = 15,
-	--hate = 5,
 	range = function(self, t) return math.min(10, math.floor(self:combatTalentScale(t, 5, 10))) end,
 	cooldown = 10,
 	tactical = { HEAL = 2, ESCAPE = 3 },
@@ -109,16 +107,13 @@ newTalent{
 			effect_reduction=t.getPhase(self, t),
 		})
 
-		-- Gain hate
-		self:incHate(5)
-
 		game:playSoundNear(self, "talents/teleport")
 		return true
 	end,
 	info = function(self, t)
 		local heal = t.getHeal(self, t)
 		local phase = t.getPhase(self,t)
-		return([[You instantly swap places with your demon if it is within range. This heals both of you for %d life, and you gain 5 hate.
+		return([[You instantly swap places with your demon if it is within range. This heals both of you for %d life.
 		Afterwards, you and your demon are out of phase for 5 turns: new negative status effects last %d%% less, defense is increased by %d and all resistances by %d%%.
 		The healing and the out of phase bonuses will increase with your Mindpower.]]):tformat(heal, phase, phase, phase)
 	end,
@@ -126,7 +121,7 @@ newTalent{
 
 newTalent{
 	name = "Speed Demon", short_name = "WK_SPEED_DEMON",
-	type = {"cursed/diabolical", 3},
+	type = {"corruption/diabolical", 3},
 	image = "talents/wk_speed_demon.png",
 	points = 5,
 	require = diabolical_req3,
@@ -137,12 +132,38 @@ newTalent{
 	tactical = { SELF = { ESCAPE = 1 }, CLOSEIN = 1},
 	getSpeed = function(self, t) return self:combatTalentStatDamage(t, "wil", 0.1, 1.1) end,
 	getPower = function(self, t) return self:getTalentLevel(t) end,
+	-- Allies who share the speed: party members, and anything you summoned
+	-- (your demon, a Cursed Sentry, an escort), while on your level
+	isSpeedAlly = function(self, t, e)
+		return e ~= self and not e.dead and (e.summoner == self or game.party:hasMember(e))
+	end,
+	shareSpeed = function(self, t, power)
+		if not game.level then return end
+		for _, e in pairs(game.level.entities) do
+			if e.setEffect and t.isSpeedAlly(self, t, e) then
+				local eff = e:hasEffect(e.EFF_WK_SPEED_DEMON)
+				if eff and eff.src == self and eff.power == power then
+					eff.dur = 2
+				else
+					e:setEffect(e.EFF_WK_SPEED_DEMON, 2, {src=self, power=power})
+				end
+			end
+		end
+	end,
+	callbackOnActBase = function(self, t)
+		local p = self:isTalentActive(t.id)
+		if p and p.share_speed then t.shareSpeed(self, t, p.share_speed) end
+	end,
 	activate = function(self, t)
-		return {
+		local speed = t.getSpeed(self, t)
+		local ret = {
 			life = self:addTemporaryValue("max_life", -self.max_life * 0.1), --10% max life cost
-			speed = self:addTemporaryValue("movement_speed", t.getSpeed(self, t)),
-			power = self:addTemporaryValue("combat_mindpower", t.getPower(self, t))
+			speed = self:addTemporaryValue("movement_speed", speed),
+			power = self:addTemporaryValue("combat_mindpower", t.getPower(self, t)),
+			share_speed = speed,
 		}
+		t.shareSpeed(self, t, speed)
+		return ret
 	end,
 	deactivate = function(self, t, p)
 		if p.life then
@@ -153,18 +174,24 @@ newTalent{
 		end
 		self:removeTemporaryValue("movement_speed", p.speed)
 		self:removeTemporaryValue("combat_mindpower", p.power)
+		if game.level then
+			for _, e in pairs(game.level.entities) do
+				local eff = e.hasEffect and e:hasEffect(e.EFF_WK_SPEED_DEMON)
+				if eff and eff.src == self then e:removeEffect(e.EFF_WK_SPEED_DEMON, true, true) end
+			end
+		end
 		return true
 	end,
 	info = function(self, t)
-		return([[Reserves 10%% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
-		While sustained you gain %d%% movement speed and increase your Mindpower by %d.
+		return([[Reserves 10%% of your max life in return for speed for your party and power for yourself. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
+		While sustained you and your allies gain %d%% movement speed, and you increase your Mindpower by %d. Your allies are your party members and anything you have summoned, such as your demon, a Cursed Sentry or an escort.
 		The speed bonus will increase with your Willpower.]]):tformat(t.getSpeed(self, t)*100, t.getPower(self, t))
 	end,
 }
 
 newTalent{
 	name = "Abyssal Shield", short_name = "WK_ABYSSAL_SHIELD",
-	type = {"cursed/diabolical", 4},
+	type = {"corruption/diabolical", 4},
 	image = "talents/abyssal_shield.png",
 	require = diabolical_req4,
 	points = 5,

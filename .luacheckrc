@@ -28,7 +28,15 @@ files["init.lua"] = {
   },
 }
 
+-- Superloaded files get the class they extend from loadPrevious.
+files["superload/"] = {
+  read_globals = { "loadPrevious" },
+}
+
 -- Data files run in the game's definition loader environments.
+files["data/timed_effects.lua"] = {
+  read_globals = { "newEffect", "DamageType" },
+}
 files["data/birth/"] = {
   read_globals = { "newBirthDescriptor", "getBirthDescriptor", "ActorTalents" },
 }

@@ -2,7 +2,7 @@
 
 - [Evoker](#evoker)
   - [Generic talents](#generic-talents)
-    - [Cursed/Diabolical](#curseddiabolical)
+    - [Corruption/Diabolical](#corruptiondiabolical)
       - [__Demonic Pulse__](#demonic-pulse)
       - [__Demon Portal__](#demon-portal)
       - [__Speed Demon__](#speed-demon)
@@ -17,7 +17,7 @@
 
 ---
 
-This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class which is both corrupted and cursed (it is available under Defilers). They are a magic class that does blight, fire and darkness damage and evokes a demon to serve them. Summoning a demon costs a sacrifice of half of your current life.
+This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Evoker class to the Defilers. Evokers are corrupted spellcasters who deal blight, fire and darkness damage, spread fear, and evoke a demon to serve them. Their power runs on vim, and when the vim runs out they pay with their own life. Summoning a demon costs half of your current life, and while it serves you it takes its due: you gain only half the vim you normally would.
 It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.
 __NOTE:__ This addon requires that you have the Ashes DLC active.
 
@@ -29,12 +29,13 @@ __NOTE:__ This addon requires that you have the Ashes DLC active.
 
 ## Generic talents
 
-cursed/cursed-form
-cursed/diabolical
+corruption/diabolical
+corruption/torment
+corruption/black-magic
 cunning/survival - locked (because everyone gets it)
 cursed/cursed-aura - optional
 
-### Cursed/Diabolical
+### Corruption/Diabolical
 
 #### __Demonic Pulse__
 
@@ -45,14 +46,14 @@ The amount of unlife and the chance to daze increase with your Mindpower.
 
 #### __Demon Portal__
 
-You instantly swap places with your demon if it is within range. This heals both of you for X life, and you gain 5 hate.
+You instantly swap places with your demon if it is within range. This heals both of you for X life.
 Afterwards, you and your demon are out of phase for 5 turns: new negative status effects last X% less, defense is increased by X and all resistances by X%.
 The healing and the out of phase bonuses will increase with your Mindpower.
 
 #### __Speed Demon__
 
-Reserves 10% of your max life in return for speed and power. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
-While sustained you gain X% movement speed and increase your Mindpower by X.
+Reserves 10% of your max life in return for speed for your party and power for yourself. Your max life is lowered by that much while this is sustained, and given back when you turn it off.
+While sustained you and your allies gain X% movement speed, and you increase your Mindpower by X. Your allies are your party members and anything you have summoned, such as your demon, a Cursed Sentry or an escort.
 The speed bonus will increase with your Willpower.
 
 #### __Abyssal Shield__
@@ -67,8 +68,8 @@ corruption/demon-summons
 corruption/sanguisuge
 corruption/shadowflame
 corruption/vim
-cursed/darkness
-cursed/fears
+cursed/darkness - costs vim instead of hate
+cursed/fears - costs vim instead of hate
 corruption/blood - locked
 corruption/doom-covenant - locked
 corruption/fearfire - locked
@@ -79,7 +80,7 @@ corruption/fearfire - locked
 
 Lets you summon a demon by sacrificing 50% of your current life. Your demon's primary stat is improved by X and its two secondary stats by X.
 At talent level 1 you may summon a fiery imp, at level 3 a shadowy dúathedlen, and at level 5 a grotesque uruivellas.
-Your demon is always your level, and its kills give you hate as if they were your own. If it gets more than X tiles away from you, it rematerializes near you.
+Your demon is always your level, and it takes its due: while it is summoned, all vim you gain is halved. Its kills give you vim too, a quarter of what your own kill would. If it gets more than X tiles away from you, it rematerializes near you.
 Only one demon may be summoned at a time. The stat bonuses will improve with your Spellpower.
 
 #### __Demon Unity__
@@ -105,7 +106,7 @@ As your Improved Summoning talent increases, so does the chance of your demons b
 ## Changelog
 
 v1.2.7
-Your demon's kills now give you the same hate as your own kills, including the bonus for elites and bosses, instead of half.
+Evokers no longer use hate. Their Darkness and Fears talents cost vim instead, and while your demon is summoned it takes its due: all vim you gain is halved, and its kills give you a quarter of the vim your own kills would. Diabolical is now a Corruption tree of spells. Cursed Form is replaced by the Torment and Black Magic generic trees, and you start with a point in Willful Tormenter instead of Unnatural Body. You can still gain the Cursed Aura tree. Speed Demon now gives its movement speed to your demon and the rest of your party too. Demon Portal no longer gives hate, and Demonic Pulse, Flame Fury and the demon summons no longer cost it.
 
 v1.2.6
 Updated for ToME 1.7.6. Evokers now start in the Searing Halls with more life and max hate, and Demonic Pulse is toned down. Your demon now stays at your level as you grow, and its sprite scales with its size without needing another addon. Fixed Demon Unity, Speed Demon, Demon Portal and Improved Summoning not working as described, and made the talent descriptions clearer. Under the hood, the class is only added when Ashes of Urh'Rok is active, and the code was cleaned up and is now checked automatically.

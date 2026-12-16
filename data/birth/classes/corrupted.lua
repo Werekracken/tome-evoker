@@ -12,8 +12,8 @@ newBirthDescriptor{
 	type = "subclass",
 	name = "Evoker",
 	desc = {
-		_t"Evokers are both corrupted and cursed.",
-		_t"They are a magic class that does blight, fire and darkness damage and evokes a demon minion. Summoning a demon costs a sacrifice of half of your current life.",
+		_t"Evokers are corrupted spellcasters who deal blight, fire and darkness damage, spread fear, and evoke a demon to serve them.",
+		_t"Their power runs on vim, and when the vim runs out they pay with their own life. Summoning a demon costs half of your current life, and while it serves you it takes its due: you gain only half the vim you normally would.",
 		_t"Their most important stats are Magic and Willpower.",
 		_t"It is possible for you and your demons to help or hurt each other with some spells and skills. Learning how to work with and around your minions will be key.",
 		_t"#GOLD#Stat modifiers:",
@@ -25,8 +25,9 @@ newBirthDescriptor{
 	stats = { mag=3, wil=3, con=3 },
 	talents_types = {
 		--generic
-		["cursed/cursed-form"]={true, 0.3},
-		["cursed/diabolical"]={true, 0.3},
+		["corruption/diabolical"]={true, 0.3},
+		["corruption/torment"]={true, 0.3},
+		["corruption/black-magic"]={true, 0.3},
 		["cunning/survival"]={false, 0},
 
 		--class
@@ -41,14 +42,15 @@ newBirthDescriptor{
 		["corruption/fearfire"]={false, 0.3},
 	},
 	talents = {
-		[ActorTalents.T_UNNATURAL_BODY] = 1,
+		[ActorTalents.T_WILLFUL_TORMENTER] = 1,
 		[ActorTalents.T_WK_DEMONIC_PULSE] = 1,
 		[ActorTalents.T_WK_SUMMON_DEMON] = 1,
 	},
 	copy = {
 		class_start_check = start_zone,
 		max_life = 110,
-		max_hate = 50,
+		-- Evokers have no hate: their Darkness and Fears talents cost vim (hooks/load.lua)
+		wk_evoker = true,
 		resolvers.auto_equip_filters{
 			MAINHAND = {type="weapon", subtype="staff"},
 			OFFHAND = {special=function(e, filter) -- only allow if there is a 1H weapon in MAINHAND
