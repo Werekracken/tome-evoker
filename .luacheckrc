@@ -6,6 +6,7 @@ max_line_length = false
 exclude_files = {
   ".luarocks",
   ".install",
+  "tests/vendor",
 }
 
 -- Talent, effect and hook callbacks get arguments fixed by the game (self, t,
@@ -66,3 +67,12 @@ files["data/talents/corruptions/"] = {
   end)(),
 }
 files["data/talents/cursed/"] = files["data/talents/corruptions/"]
+
+-- Loads ToME for the integration tests, so it sets the globals that ToME's engine and window provide.
+files["tests/support/tome.lua"] = {
+  globals = {
+    "__uids", "__addons_superload_order", "_getFlagI18N", "_t", "config", "core", "dofile", "fs", "game",
+    "loadfile", "profile", "rng", "world",
+    string = { fields = { "split", "tformat", "toTString" } },
+  },
+}

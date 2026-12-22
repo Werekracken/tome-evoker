@@ -13,6 +13,7 @@
       - [__Demon Unity__](#demon-unity)
       - [__Flame Fury__](#flame-fury)
       - [__Improved Summoning__](#improved-summoning)
+  - [Testing](#testing)
   - [Changelog](#changelog)
 
 ---
@@ -102,6 +103,10 @@ Imp: Flameshock, Fire Storm, and Burning Hex.
 Dúathedlen: Shadow Combat, Shadow Grasp, and Shadow Veil.
 Uruivellas: Rush, Draining Assault, and Blindside.
 As your Improved Summoning talent increases, so does the chance of your demons being summoned with improved gear (ego chance).
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
 ## Changelog
 
