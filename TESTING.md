@@ -54,6 +54,8 @@ If the imitation goes stale, the two disagree. `tests/cases/game_assumptions.lua
 
 **Read the game's files, don't start the game.** ToME's archives (`.team`, `.teae`, `.teaac`) are zip files. `tests/support/gamecode.lua` reads them with Windows' own `tar`, straight into memory. No game code is copied into this repo.
 
+**Fail quickly, and say what broke.** LuaUnit's own text checks, such as `assertStrContains`, put the whole text in the message, and can take minutes to report a failure in a large ToME file. So a check on ToME's text uses `gamecode.assertHas`, which only names what's missing.
+
 ## Decisions
 
 | Decision | Why |
@@ -70,6 +72,7 @@ If the imitation goes stale, the two disagree. `tests/cases/game_assumptions.lua
 
 1. Add a scenario to `tests/cases/evoker_behavior.lua`, and it runs in both suites. For something only the real game can show, add to `tests/cases/game_assumptions.lua`. Put a new test file in `tests/cases`, say at the top which suites run it, and add it to them in `tests/run.lua`.
 2. If the imitation lacks something, keep the addition to a few lines. If it would need many of ToME's rules, put the test in `game_assumptions.lua` instead.
-3. **Break the addon on purpose and check that the test fails.** For a bug fix, check that it fails without the fix.
+3. If it looks for something in ToME's text, use `gamecode.assertHas`.
+4. **Break the addon on purpose and check that the test fails**, quickly and with a short message. For a bug fix, check that it fails without the fix.
 
 If an integration test fails after a ToME update and the unit suite still passes, either ToME no longer works the way the addon expects, or it now uses something that `tests/support/tome.lua` doesn't provide; the error says which. Fix the addon and the imitation together, then playtest that feature.
